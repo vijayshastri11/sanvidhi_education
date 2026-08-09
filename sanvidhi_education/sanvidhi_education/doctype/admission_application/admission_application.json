@@ -1,0 +1,536 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "admission_cycle",
+  "application_date",
+  "application_status",
+  "cb_16",
+  "campaign",
+  "admission_enquiry",
+  "student_applicant",
+  "sb_applicant",
+  "first_name",
+  "middle_name",
+  "last_name",
+  "applicant_name",
+  "date_of_birth",
+  "gender",
+  "cb_18",
+  "mobile",
+  "email",
+  "aadhaar_number",
+  "abc_id",
+  "blood_group",
+  "sb_guardian",
+  "father_name",
+  "mother_name",
+  "guardian_mobile",
+  "annual_family_income",
+  "cb_20",
+  "address_line_1",
+  "city",
+  "state",
+  "pincode",
+  "sb_category",
+  "reservation_category",
+  "caste",
+  "is_physically_challenged",
+  "cb_22",
+  "is_defence_ward",
+  "is_staff_ward",
+  "is_minority",
+  "sb_academic",
+  "hsc_board",
+  "hsc_year",
+  "hsc_percentage",
+  "cb_24",
+  "is_lateral_entry",
+  "diploma_branch",
+  "sb_entrance",
+  "entrance_scores",
+  "best_entrance_percentile",
+  "sb_pref",
+  "program_preferences",
+  "sb_docs",
+  "documents",
+  "documents_verified",
+  "sb_fee",
+  "application_fee",
+  "fee_payment_status",
+  "cb_29",
+  "sales_invoice",
+  "payment_reference",
+  "sb_outcome",
+  "merit_rank",
+  "allotted_program",
+  "cb_31",
+  "rejection_reason",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "ADM-APP-.YYYY.-",
+   "default": "ADM-APP-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "admission_cycle",
+   "fieldtype": "Link",
+   "label": "Admission Cycle",
+   "options": "Admission Cycle",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "application_date",
+   "fieldtype": "Date",
+   "label": "Application Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "application_status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSubmitted\nUnder Verification\nVerified\nRejected\nAllotted\nAdmitted\nWithdrawn",
+   "in_standard_filter": 1,
+   "in_list_view": 1,
+   "allow_on_submit": 1,
+   "default": "Draft"
+  },
+  {
+   "fieldname": "cb_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "campaign",
+   "fieldtype": "Link",
+   "label": "Campaign",
+   "options": "Admission Campaign"
+  },
+  {
+   "fieldname": "admission_enquiry",
+   "fieldtype": "Link",
+   "label": "Source Enquiry",
+   "options": "Admission Enquiry"
+  },
+  {
+   "fieldname": "student_applicant",
+   "fieldtype": "Link",
+   "label": "Student Applicant",
+   "options": "Student Applicant",
+   "read_only": 1,
+   "description": "ERPNext Education record created on submit"
+  },
+  {
+   "fieldname": "sb_applicant",
+   "fieldtype": "Section Break",
+   "label": "Applicant"
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "First Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "middle_name",
+   "fieldtype": "Data",
+   "label": "Middle Name"
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Last Name"
+  },
+  {
+   "fieldname": "applicant_name",
+   "fieldtype": "Data",
+   "label": "Applicant Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth",
+   "reqd": 1
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Select",
+   "label": "Gender",
+   "options": "\nMale\nFemale\nOther",
+   "reqd": 1,
+   "default": ""
+  },
+  {
+   "fieldname": "cb_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "label": "Mobile",
+   "reqd": 1,
+   "options": "Phone"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "aadhaar_number",
+   "fieldtype": "Data",
+   "label": "Aadhaar Number",
+   "length": 12
+  },
+  {
+   "fieldname": "abc_id",
+   "fieldtype": "Data",
+   "label": "ABC / APAAR ID"
+  },
+  {
+   "fieldname": "blood_group",
+   "fieldtype": "Data",
+   "label": "Blood Group"
+  },
+  {
+   "fieldname": "sb_guardian",
+   "fieldtype": "Section Break",
+   "label": "Guardian & Address"
+  },
+  {
+   "fieldname": "father_name",
+   "fieldtype": "Data",
+   "label": "Father Name"
+  },
+  {
+   "fieldname": "mother_name",
+   "fieldtype": "Data",
+   "label": "Mother Name"
+  },
+  {
+   "fieldname": "guardian_mobile",
+   "fieldtype": "Data",
+   "label": "Guardian Mobile",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "annual_family_income",
+   "fieldtype": "Currency",
+   "label": "Annual Family Income"
+  },
+  {
+   "fieldname": "cb_20",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address_line_1",
+   "fieldtype": "Data",
+   "label": "Address Line 1"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State"
+  },
+  {
+   "fieldname": "pincode",
+   "fieldtype": "Data",
+   "label": "PIN Code"
+  },
+  {
+   "fieldname": "sb_category",
+   "fieldtype": "Section Break",
+   "label": "Category & Reservation"
+  },
+  {
+   "fieldname": "reservation_category",
+   "fieldtype": "Link",
+   "label": "Reservation Category",
+   "options": "Reservation Category",
+   "reqd": 1
+  },
+  {
+   "fieldname": "caste",
+   "fieldtype": "Data",
+   "label": "Caste"
+  },
+  {
+   "fieldname": "is_physically_challenged",
+   "fieldtype": "Check",
+   "label": "Physically Challenged"
+  },
+  {
+   "fieldname": "cb_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_defence_ward",
+   "fieldtype": "Check",
+   "label": "Defence Ward"
+  },
+  {
+   "fieldname": "is_staff_ward",
+   "fieldtype": "Check",
+   "label": "Staff Ward"
+  },
+  {
+   "fieldname": "is_minority",
+   "fieldtype": "Check",
+   "label": "Minority"
+  },
+  {
+   "fieldname": "sb_academic",
+   "fieldtype": "Section Break",
+   "label": "Academic Record"
+  },
+  {
+   "fieldname": "hsc_board",
+   "fieldtype": "Data",
+   "label": "HSC / Diploma Board"
+  },
+  {
+   "fieldname": "hsc_year",
+   "fieldtype": "Int",
+   "label": "Passing Year"
+  },
+  {
+   "fieldname": "hsc_percentage",
+   "fieldtype": "Percent",
+   "label": "HSC / Diploma %"
+  },
+  {
+   "fieldname": "cb_24",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_lateral_entry",
+   "fieldtype": "Check",
+   "label": "Lateral Entry"
+  },
+  {
+   "fieldname": "diploma_branch",
+   "fieldtype": "Data",
+   "label": "Diploma Branch",
+   "depends_on": "is_lateral_entry"
+  },
+  {
+   "fieldname": "sb_entrance",
+   "fieldtype": "Section Break",
+   "label": "Entrance Scores"
+  },
+  {
+   "fieldname": "entrance_scores",
+   "fieldtype": "Table",
+   "label": "Entrance Scores",
+   "options": "Entrance Score"
+  },
+  {
+   "fieldname": "best_entrance_percentile",
+   "fieldtype": "Float",
+   "label": "Best Percentile",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_pref",
+   "fieldtype": "Section Break",
+   "label": "Programme Preferences"
+  },
+  {
+   "fieldname": "program_preferences",
+   "fieldtype": "Table",
+   "label": "Programme Preferences",
+   "options": "Application Program Preference"
+  },
+  {
+   "fieldname": "sb_docs",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents",
+   "options": "Application Document"
+  },
+  {
+   "fieldname": "documents_verified",
+   "fieldtype": "Check",
+   "label": "All Documents Verified",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_fee",
+   "fieldtype": "Section Break",
+   "label": "Application Fee"
+  },
+  {
+   "fieldname": "application_fee",
+   "fieldtype": "Currency",
+   "label": "Application Fee",
+   "read_only": 1,
+   "fetch_from": "admission_cycle.application_fee"
+  },
+  {
+   "fieldname": "fee_payment_status",
+   "fieldtype": "Select",
+   "label": "Fee Payment Status",
+   "options": "Unpaid\nPaid\nWaived",
+   "allow_on_submit": 1,
+   "default": "Unpaid"
+  },
+  {
+   "fieldname": "cb_29",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "payment_reference",
+   "fieldtype": "Data",
+   "label": "Payment Reference",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "sb_outcome",
+   "fieldtype": "Section Break",
+   "label": "Outcome"
+  },
+  {
+   "fieldname": "merit_rank",
+   "fieldtype": "Int",
+   "label": "Merit Rank",
+   "allow_on_submit": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "allotted_program",
+   "fieldtype": "Link",
+   "label": "Allotted Programme",
+   "options": "Program",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "cb_31",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection Reason",
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.application_status=='Rejected'"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Admission Application",
+   "read_only": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Admission Application",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Admission Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Principal",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "applicant_name",
+ "search_fields": "applicant_name,mobile,application_status",
+ "allow_import": 1,
+ "is_submittable": 1,
+ "track_changes": 1
+}

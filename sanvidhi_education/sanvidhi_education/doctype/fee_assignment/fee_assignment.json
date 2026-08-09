@@ -1,0 +1,357 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "student",
+  "student_name",
+  "program",
+  "academic_year",
+  "year_of_study",
+  "cb_171",
+  "fee_plan",
+  "program_enrollment",
+  "company",
+  "cost_center",
+  "assignment_date",
+  "sb_172",
+  "components",
+  "sb_173",
+  "concession_scheme",
+  "concession_application",
+  "concession_amount",
+  "cb_174",
+  "scholarship_scheme",
+  "scholarship_amount",
+  "other_adjustment",
+  "sb_175",
+  "gross_fee",
+  "total_relief",
+  "net_payable",
+  "cb_176",
+  "total_paid",
+  "outstanding_amount",
+  "late_fee_charged",
+  "sb_177",
+  "instalments",
+  "create_fees_on_submit",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "FEE-ASG-.YYYY.-",
+   "default": "FEE-ASG-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "Student",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "student_name",
+   "fieldtype": "Data",
+   "label": "Student Name",
+   "read_only": 1,
+   "fetch_from": "student.student_name"
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Link",
+   "label": "Programme",
+   "options": "Program",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "academic_year",
+   "fieldtype": "Link",
+   "label": "Academic Year",
+   "options": "Academic Year",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "year_of_study",
+   "fieldtype": "Int",
+   "label": "Year of Study"
+  },
+  {
+   "fieldname": "cb_171",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fee_plan",
+   "fieldtype": "Link",
+   "label": "Fee Plan",
+   "options": "Fee Plan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "program_enrollment",
+   "fieldtype": "Link",
+   "label": "Program Enrollment",
+   "options": "Program Enrollment"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Institute",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "assignment_date",
+   "fieldtype": "Date",
+   "label": "Assignment Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "sb_172",
+   "fieldtype": "Section Break",
+   "label": "Components"
+  },
+  {
+   "fieldname": "components",
+   "fieldtype": "Table",
+   "label": "Components",
+   "options": "Fee Assignment Component"
+  },
+  {
+   "fieldname": "sb_173",
+   "fieldtype": "Section Break",
+   "label": "Relief"
+  },
+  {
+   "fieldname": "concession_scheme",
+   "fieldtype": "Link",
+   "label": "Concession Scheme",
+   "options": "Concession Scheme"
+  },
+  {
+   "fieldname": "concession_application",
+   "fieldtype": "Link",
+   "label": "Concession Application",
+   "options": "Concession Application"
+  },
+  {
+   "fieldname": "concession_amount",
+   "fieldtype": "Currency",
+   "label": "Concession Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_174",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "scholarship_scheme",
+   "fieldtype": "Link",
+   "label": "Scholarship Scheme",
+   "options": "Scholarship Scheme"
+  },
+  {
+   "fieldname": "scholarship_amount",
+   "fieldtype": "Currency",
+   "label": "Scholarship Amount"
+  },
+  {
+   "fieldname": "other_adjustment",
+   "fieldtype": "Currency",
+   "label": "Other Adjustment"
+  },
+  {
+   "fieldname": "sb_175",
+   "fieldtype": "Section Break",
+   "label": "Summary"
+  },
+  {
+   "fieldname": "gross_fee",
+   "fieldtype": "Currency",
+   "label": "Gross Fee",
+   "bold": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_relief",
+   "fieldtype": "Currency",
+   "label": "Total Relief",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_payable",
+   "fieldtype": "Currency",
+   "label": "Net Payable",
+   "bold": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_176",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_paid",
+   "fieldtype": "Currency",
+   "label": "Total Paid",
+   "allow_on_submit": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "outstanding_amount",
+   "fieldtype": "Currency",
+   "label": "Outstanding",
+   "allow_on_submit": 1,
+   "bold": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "late_fee_charged",
+   "fieldtype": "Currency",
+   "label": "Late Fee Charged",
+   "allow_on_submit": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_177",
+   "fieldtype": "Section Break",
+   "label": "Instalments"
+  },
+  {
+   "fieldname": "instalments",
+   "fieldtype": "Table",
+   "label": "Instalments",
+   "options": "Fee Assignment Instalment"
+  },
+  {
+   "fieldname": "create_fees_on_submit",
+   "fieldtype": "Check",
+   "label": "Create Education Fees Documents on Submit",
+   "default": "1",
+   "description": "Creates one ERPNext Education 'Fees' document per instalment"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Fee Assignment",
+   "read_only": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Fee Assignment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Fee Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Student",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Guardian",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "student_name",
+ "search_fields": "student,academic_year,program",
+ "is_submittable": 1,
+ "track_changes": 1
+}

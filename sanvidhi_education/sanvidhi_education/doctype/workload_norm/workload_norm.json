@@ -1,0 +1,169 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:norm_name",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "norm_name",
+  "designation",
+  "company",
+  "cb_44",
+  "min_hours_per_week",
+  "max_hours_per_week",
+  "max_periods_per_day",
+  "sb_45",
+  "lecture_weightage",
+  "tutorial_weightage",
+  "cb_46",
+  "practical_weightage",
+  "mentoring_weightage",
+  "reference"
+ ],
+ "fields": [
+  {
+   "fieldname": "norm_name",
+   "fieldtype": "Data",
+   "label": "Norm Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "label": "Designation",
+   "options": "Designation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Institute",
+   "options": "Company"
+  },
+  {
+   "fieldname": "cb_44",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "min_hours_per_week",
+   "fieldtype": "Float",
+   "label": "Minimum Hours / Week",
+   "reqd": 1
+  },
+  {
+   "fieldname": "max_hours_per_week",
+   "fieldtype": "Float",
+   "label": "Maximum Hours / Week",
+   "reqd": 1
+  },
+  {
+   "fieldname": "max_periods_per_day",
+   "fieldtype": "Int",
+   "label": "Maximum Periods / Day",
+   "default": "6"
+  },
+  {
+   "fieldname": "sb_45",
+   "fieldtype": "Section Break",
+   "label": "Weightage"
+  },
+  {
+   "fieldname": "lecture_weightage",
+   "fieldtype": "Float",
+   "label": "Lecture Weightage",
+   "default": "1"
+  },
+  {
+   "fieldname": "tutorial_weightage",
+   "fieldtype": "Float",
+   "label": "Tutorial Weightage",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb_46",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "practical_weightage",
+   "fieldtype": "Float",
+   "label": "Practical Weightage",
+   "default": "0.5"
+  },
+  {
+   "fieldname": "mentoring_weightage",
+   "fieldtype": "Float",
+   "label": "Mentoring Weightage",
+   "default": "0.5"
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Small Text",
+   "label": "Statutory Reference",
+   "description": "AICTE / UGC norm reference"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Workload Norm",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Timetable Coordinator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HOD",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "norm_name"
+}

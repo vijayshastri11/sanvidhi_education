@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:outcome_id",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "outcome_id",
+  "course",
+  "co_code",
+  "cb_110",
+  "bloom_level",
+  "program",
+  "is_active",
+  "sb_111",
+  "statement",
+  "sb_112",
+  "target_attainment_level",
+  "target_percentage",
+  "cb_113",
+  "threshold_percentage"
+ ],
+ "fields": [
+  {
+   "fieldname": "outcome_id",
+   "fieldtype": "Data",
+   "label": "Outcome ID",
+   "reqd": 1,
+   "unique": 1,
+   "description": "e.g. CS301-CO1"
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "label": "Course",
+   "options": "Course",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "co_code",
+   "fieldtype": "Data",
+   "label": "CO Code",
+   "reqd": 1,
+   "description": "CO1, CO2 ...",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_110",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bloom_level",
+   "fieldtype": "Select",
+   "label": "Bloom's Taxonomy Level",
+   "options": "Remember\nUnderstand\nApply\nAnalyse\nEvaluate\nCreate",
+   "reqd": 1,
+   "default": "Remember"
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Link",
+   "label": "Programme",
+   "options": "Program"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_111",
+   "fieldtype": "Section Break",
+   "label": "Statement"
+  },
+  {
+   "fieldname": "statement",
+   "fieldtype": "Text",
+   "label": "Statement",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_112",
+   "fieldtype": "Section Break",
+   "label": "Target"
+  },
+  {
+   "fieldname": "target_attainment_level",
+   "fieldtype": "Float",
+   "label": "Target Attainment Level",
+   "default": "2",
+   "description": "On a 0-3 scale as per NBA practice"
+  },
+  {
+   "fieldname": "target_percentage",
+   "fieldtype": "Percent",
+   "label": "Target % of Students Above Threshold",
+   "default": "60"
+  },
+  {
+   "fieldname": "cb_113",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "threshold_percentage",
+   "fieldtype": "Percent",
+   "label": "Marks Threshold %",
+   "default": "50"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Course Outcome",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "IQAC Coordinator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HOD",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "statement",
+ "search_fields": "co_code,course"
+}

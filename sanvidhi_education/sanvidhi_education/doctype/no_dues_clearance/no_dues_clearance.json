@@ -1,0 +1,76 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "department_name",
+  "status",
+  "dues_amount",
+  "cleared_by",
+  "cleared_on",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "department_name",
+   "fieldtype": "Select",
+   "label": "Department",
+   "options": "Accounts / Fees\nLibrary\nHostel\nTransport\nLaboratory\nSports\nTraining & Placement\nDepartment Office\nExamination\nIT / Systems",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3,
+   "default": "Accounts / Fees"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nCleared\nDues Outstanding",
+   "in_list_view": 1,
+   "columns": 2,
+   "default": "Pending"
+  },
+  {
+   "fieldname": "dues_amount",
+   "fieldtype": "Currency",
+   "label": "Dues",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "cleared_by",
+   "fieldtype": "Link",
+   "label": "Cleared By",
+   "options": "User",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "cleared_on",
+   "fieldtype": "Date",
+   "label": "Cleared On"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Data",
+   "label": "Remarks",
+   "in_list_view": 1,
+   "columns": 3
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "No Dues Clearance",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

@@ -1,0 +1,298 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "examination_event",
+  "course",
+  "course_name",
+  "student_group",
+  "cb_84",
+  "assessment_component",
+  "max_marks",
+  "weightage_percentage",
+  "instructor",
+  "entry_date",
+  "sb_85",
+  "map_to_course_outcomes",
+  "co_weights",
+  "sb_86",
+  "marks",
+  "sb_87",
+  "students_appeared",
+  "students_passed",
+  "pass_percentage",
+  "cb_88",
+  "average_marks",
+  "highest_marks",
+  "lowest_marks",
+  "sb_89",
+  "moderation_applied",
+  "moderation_marks",
+  "moderation_reason",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "EXM-ME-.YYYY.-",
+   "default": "EXM-ME-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "examination_event",
+   "fieldtype": "Link",
+   "label": "Examination Event",
+   "options": "Examination Event",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "label": "Course",
+   "options": "Course",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "course_name",
+   "fieldtype": "Data",
+   "label": "Course Name",
+   "fetch_from": "course.course_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "student_group",
+   "fieldtype": "Link",
+   "label": "Student Group",
+   "options": "Student Group",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_84",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assessment_component",
+   "fieldtype": "Select",
+   "label": "Assessment Component",
+   "options": "CIE 1\nCIE 2\nCIE 3\nAssignment\nQuiz\nTerm Work\nPractical\nOral\nProject\nEnd Semester",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "default": "CIE 1"
+  },
+  {
+   "fieldname": "max_marks",
+   "fieldtype": "Float",
+   "label": "Maximum Marks",
+   "reqd": 1,
+   "default": "100"
+  },
+  {
+   "fieldname": "weightage_percentage",
+   "fieldtype": "Percent",
+   "label": "Weightage in Final %"
+  },
+  {
+   "fieldname": "instructor",
+   "fieldtype": "Link",
+   "label": "Entered By Instructor",
+   "options": "Instructor"
+  },
+  {
+   "fieldname": "entry_date",
+   "fieldtype": "Date",
+   "label": "Entry Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "sb_85",
+   "fieldtype": "Section Break",
+   "label": "CO Mapping"
+  },
+  {
+   "fieldname": "map_to_course_outcomes",
+   "fieldtype": "Check",
+   "label": "Map to Course Outcomes",
+   "default": "1",
+   "description": "Feeds the CO attainment computation in the Accreditation Hub"
+  },
+  {
+   "fieldname": "co_weights",
+   "fieldtype": "Table",
+   "label": "Course Outcome Weights",
+   "options": "Marks Entry CO Weight",
+   "depends_on": "map_to_course_outcomes"
+  },
+  {
+   "fieldname": "sb_86",
+   "fieldtype": "Section Break",
+   "label": "Marks"
+  },
+  {
+   "fieldname": "marks",
+   "fieldtype": "Table",
+   "label": "Marks",
+   "options": "Marks Entry Detail"
+  },
+  {
+   "fieldname": "sb_87",
+   "fieldtype": "Section Break",
+   "label": "Statistics"
+  },
+  {
+   "fieldname": "students_appeared",
+   "fieldtype": "Int",
+   "label": "Appeared",
+   "read_only": 1
+  },
+  {
+   "fieldname": "students_passed",
+   "fieldtype": "Int",
+   "label": "Passed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pass_percentage",
+   "fieldtype": "Percent",
+   "label": "Pass %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_88",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "average_marks",
+   "fieldtype": "Float",
+   "label": "Average Marks",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "highest_marks",
+   "fieldtype": "Float",
+   "label": "Highest",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lowest_marks",
+   "fieldtype": "Float",
+   "label": "Lowest",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_89",
+   "fieldtype": "Section Break",
+   "label": "Moderation"
+  },
+  {
+   "fieldname": "moderation_applied",
+   "fieldtype": "Check",
+   "label": "Moderation Applied"
+  },
+  {
+   "fieldname": "moderation_marks",
+   "fieldtype": "Float",
+   "label": "Moderation Marks",
+   "depends_on": "moderation_applied"
+  },
+  {
+   "fieldname": "moderation_reason",
+   "fieldtype": "Small Text",
+   "label": "Moderation Reason",
+   "depends_on": "moderation_applied"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Marks Entry",
+   "read_only": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Marks Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Examination Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "search_fields": "course,examination_event,assessment_component",
+ "is_submittable": 1,
+ "track_changes": 1
+}

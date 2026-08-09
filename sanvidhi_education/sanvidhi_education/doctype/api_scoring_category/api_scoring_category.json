@@ -1,0 +1,83 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "category_code",
+  "category_name",
+  "activity_group",
+  "max_score",
+  "unit_score",
+  "scoring_basis",
+  "auto_source"
+ ],
+ "fields": [
+  {
+   "fieldname": "category_code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "category_name",
+   "fieldtype": "Data",
+   "label": "Category",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "activity_group",
+   "fieldtype": "Select",
+   "label": "Group",
+   "options": "Teaching\nResearch\nExtension & Administration\nProfessional Development",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "default": "Teaching"
+  },
+  {
+   "fieldname": "max_score",
+   "fieldtype": "Float",
+   "label": "Max Score",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "unit_score",
+   "fieldtype": "Float",
+   "label": "Score per Unit",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "scoring_basis",
+   "fieldtype": "Small Text",
+   "label": "Scoring Basis"
+  },
+  {
+   "fieldname": "auto_source",
+   "fieldtype": "Data",
+   "label": "Auto Source DocType",
+   "description": "If set, the count is pulled automatically from this DocType"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "API Scoring Category",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

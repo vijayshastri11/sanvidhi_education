@@ -1,0 +1,81 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "course_outcome",
+  "co_code",
+  "program_outcome",
+  "po_code",
+  "correlation",
+  "justification"
+ ],
+ "fields": [
+  {
+   "fieldname": "course_outcome",
+   "fieldtype": "Link",
+   "label": "Course Outcome",
+   "options": "Course Outcome",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "co_code",
+   "fieldtype": "Data",
+   "label": "CO",
+   "fetch_from": "course_outcome.co_code",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "program_outcome",
+   "fieldtype": "Link",
+   "label": "Programme Outcome",
+   "options": "Program Outcome",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "po_code",
+   "fieldtype": "Data",
+   "label": "PO",
+   "fetch_from": "program_outcome.po_code",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "correlation",
+   "fieldtype": "Select",
+   "label": "Correlation",
+   "options": "0\n1\n2\n3",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "justification",
+   "fieldtype": "Small Text",
+   "label": "Justification"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "CO PO Mapping Detail",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

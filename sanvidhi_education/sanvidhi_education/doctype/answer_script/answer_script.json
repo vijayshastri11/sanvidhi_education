@@ -1,0 +1,187 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "examination_event",
+  "course",
+  "dummy_number",
+  "cb_81",
+  "student",
+  "seat_number",
+  "packet_number",
+  "sb_82",
+  "status",
+  "evaluator",
+  "issued_on",
+  "cb_83",
+  "first_valuation_marks",
+  "second_valuation_marks",
+  "final_marks",
+  "valuation_variance"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "EXM-AS-.YYYY.-",
+   "default": "EXM-AS-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "examination_event",
+   "fieldtype": "Link",
+   "label": "Examination Event",
+   "options": "Examination Event",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "label": "Course",
+   "options": "Course",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "dummy_number",
+   "fieldtype": "Data",
+   "label": "Dummy Number",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_81",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "Student",
+   "permlevel": 1,
+   "description": "Masked from evaluators - visible only at permission level 1"
+  },
+  {
+   "fieldname": "seat_number",
+   "fieldtype": "Data",
+   "label": "Seat Number"
+  },
+  {
+   "fieldname": "packet_number",
+   "fieldtype": "Data",
+   "label": "Packet Number"
+  },
+  {
+   "fieldname": "sb_82",
+   "fieldtype": "Section Break",
+   "label": "Valuation"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Generated\nIssued to Evaluator\nValued\nRevalued\nReturned\nMissing",
+   "in_standard_filter": 1,
+   "in_list_view": 1,
+   "default": "Generated"
+  },
+  {
+   "fieldname": "evaluator",
+   "fieldtype": "Link",
+   "label": "Evaluator",
+   "options": "Instructor"
+  },
+  {
+   "fieldname": "issued_on",
+   "fieldtype": "Date",
+   "label": "Issued On"
+  },
+  {
+   "fieldname": "cb_83",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "first_valuation_marks",
+   "fieldtype": "Float",
+   "label": "First Valuation Marks"
+  },
+  {
+   "fieldname": "second_valuation_marks",
+   "fieldtype": "Float",
+   "label": "Second Valuation Marks"
+  },
+  {
+   "fieldname": "final_marks",
+   "fieldtype": "Float",
+   "label": "Final Marks",
+   "read_only": 1
+  },
+  {
+   "fieldname": "valuation_variance",
+   "fieldtype": "Float",
+   "label": "Variance",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Answer Script",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Examination Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "dummy_number",
+ "search_fields": "dummy_number,course,examination_event",
+ "track_changes": 1
+}

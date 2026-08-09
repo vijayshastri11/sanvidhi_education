@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "examination_event",
+  "duty_date",
+  "time_slot",
+  "cb_79",
+  "chief_superintendent",
+  "status",
+  "total_duties",
+  "sb_80",
+  "duties",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "EXM-INV-.YYYY.-",
+   "default": "EXM-INV-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "examination_event",
+   "fieldtype": "Link",
+   "label": "Examination Event",
+   "options": "Examination Event",
+   "reqd": 1
+  },
+  {
+   "fieldname": "duty_date",
+   "fieldtype": "Date",
+   "label": "Duty Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "time_slot",
+   "fieldtype": "Link",
+   "label": "Time Slot",
+   "options": "Academic Time Slot"
+  },
+  {
+   "fieldname": "cb_79",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "chief_superintendent",
+   "fieldtype": "Link",
+   "label": "Chief Superintendent",
+   "options": "Instructor"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPublished\nCompleted",
+   "allow_on_submit": 1,
+   "default": "Draft"
+  },
+  {
+   "fieldname": "total_duties",
+   "fieldtype": "Int",
+   "label": "Total Duties",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_80",
+   "fieldtype": "Section Break",
+   "label": "Duty Roster"
+  },
+  {
+   "fieldname": "duties",
+   "fieldtype": "Table",
+   "label": "Duty Roster",
+   "options": "Invigilation Duty Detail"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Invigilation Duty",
+   "read_only": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Invigilation Duty",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Examination Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "is_submittable": 1,
+ "track_changes": 1
+}

@@ -1,0 +1,257 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "admission_application",
+  "applicant_name",
+  "admission_cycle",
+  "confirmation_date",
+  "cb_38",
+  "program",
+  "academic_year",
+  "academic_term",
+  "reservation_category",
+  "sb_39",
+  "student",
+  "program_enrollment",
+  "roll_number",
+  "cb_40",
+  "student_batch_name",
+  "student_group",
+  "enrolment_date",
+  "sb_41",
+  "fee_plan",
+  "concession_scheme",
+  "cb_42",
+  "fee_assignment",
+  "create_fee_assignment",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "ADM-CONF-.YYYY.-",
+   "default": "ADM-CONF-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "admission_application",
+   "fieldtype": "Link",
+   "label": "Application",
+   "options": "Admission Application",
+   "reqd": 1
+  },
+  {
+   "fieldname": "applicant_name",
+   "fieldtype": "Data",
+   "label": "Applicant",
+   "read_only": 1,
+   "fetch_from": "admission_application.applicant_name"
+  },
+  {
+   "fieldname": "admission_cycle",
+   "fieldtype": "Link",
+   "label": "Admission Cycle",
+   "options": "Admission Cycle",
+   "reqd": 1,
+   "fetch_from": "admission_application.admission_cycle",
+   "read_only": 1
+  },
+  {
+   "fieldname": "confirmation_date",
+   "fieldtype": "Date",
+   "label": "Confirmation Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "cb_38",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Link",
+   "label": "Programme",
+   "options": "Program",
+   "reqd": 1
+  },
+  {
+   "fieldname": "academic_year",
+   "fieldtype": "Link",
+   "label": "Academic Year",
+   "options": "Academic Year",
+   "reqd": 1
+  },
+  {
+   "fieldname": "academic_term",
+   "fieldtype": "Link",
+   "label": "Academic Term",
+   "options": "Academic Term"
+  },
+  {
+   "fieldname": "reservation_category",
+   "fieldtype": "Link",
+   "label": "Category",
+   "options": "Reservation Category",
+   "read_only": 1,
+   "fetch_from": "admission_application.reservation_category"
+  },
+  {
+   "fieldname": "sb_39",
+   "fieldtype": "Section Break",
+   "label": "Enrolment Output"
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "Student",
+   "read_only": 1
+  },
+  {
+   "fieldname": "program_enrollment",
+   "fieldtype": "Link",
+   "label": "Program Enrollment",
+   "options": "Program Enrollment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "roll_number",
+   "fieldtype": "Data",
+   "label": "Roll Number"
+  },
+  {
+   "fieldname": "cb_40",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "student_batch_name",
+   "fieldtype": "Link",
+   "label": "Batch",
+   "options": "Student Batch Name"
+  },
+  {
+   "fieldname": "student_group",
+   "fieldtype": "Link",
+   "label": "Student Group",
+   "options": "Student Group"
+  },
+  {
+   "fieldname": "enrolment_date",
+   "fieldtype": "Date",
+   "label": "Enrolment Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "sb_41",
+   "fieldtype": "Section Break",
+   "label": "Fee Assignment"
+  },
+  {
+   "fieldname": "fee_plan",
+   "fieldtype": "Link",
+   "label": "Fee Plan",
+   "options": "Fee Plan"
+  },
+  {
+   "fieldname": "concession_scheme",
+   "fieldtype": "Link",
+   "label": "Concession Scheme",
+   "options": "Concession Scheme"
+  },
+  {
+   "fieldname": "cb_42",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fee_assignment",
+   "fieldtype": "Link",
+   "label": "Fee Assignment",
+   "options": "Fee Assignment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "create_fee_assignment",
+   "fieldtype": "Check",
+   "label": "Create Fee Assignment on Submit",
+   "default": "1"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Admission Confirmation",
+   "read_only": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Admission Confirmation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Admission Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "is_submittable": 1,
+ "track_changes": 1
+}

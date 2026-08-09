@@ -1,0 +1,366 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "instructor",
+  "instructor_name",
+  "employee",
+  "designation",
+  "department",
+  "cb_241",
+  "academic_year",
+  "api_scoring_scheme",
+  "date_of_joining",
+  "appraisal_date",
+  "workflow_state",
+  "sb_242",
+  "teaching",
+  "total_teaching_hours",
+  "cb_243",
+  "average_result_percentage",
+  "average_feedback_score",
+  "sb_244",
+  "activities",
+  "sb_245",
+  "api_scores",
+  "self_claimed_score",
+  "verified_score",
+  "cb_246",
+  "score_percentage",
+  "performance_band",
+  "increment_recommended",
+  "sb_247",
+  "committee_remarks",
+  "self_assessment_note",
+  "hod_remark",
+  "principal_remark",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "FAC-APR-.YYYY.-",
+   "default": "FAC-APR-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "instructor",
+   "fieldtype": "Link",
+   "label": "Instructor",
+   "options": "Instructor",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "instructor_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "fetch_from": "instructor.instructor_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "label": "Designation",
+   "options": "Designation",
+   "fetch_from": "employee.designation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_241",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "academic_year",
+   "fieldtype": "Link",
+   "label": "Academic Year",
+   "options": "Academic Year",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "api_scoring_scheme",
+   "fieldtype": "Link",
+   "label": "API Scoring Scheme",
+   "options": "API Scoring Scheme",
+   "reqd": 1
+  },
+  {
+   "fieldname": "date_of_joining",
+   "fieldtype": "Date",
+   "label": "Date of Joining",
+   "fetch_from": "employee.date_of_joining",
+   "read_only": 1
+  },
+  {
+   "fieldname": "appraisal_date",
+   "fieldtype": "Date",
+   "label": "Appraisal Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSubmitted by Faculty\nHOD Reviewed\nCommittee Reviewed\nApproved\nReturned for Correction",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Draft"
+  },
+  {
+   "fieldname": "sb_242",
+   "fieldtype": "Section Break",
+   "label": "Teaching"
+  },
+  {
+   "fieldname": "teaching",
+   "fieldtype": "Table",
+   "label": "Courses Taught",
+   "options": "Appraisal Teaching Detail"
+  },
+  {
+   "fieldname": "total_teaching_hours",
+   "fieldtype": "Float",
+   "label": "Total Teaching Hours",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_243",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "average_result_percentage",
+   "fieldtype": "Percent",
+   "label": "Average Result %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_feedback_score",
+   "fieldtype": "Float",
+   "label": "Average Feedback Score",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_244",
+   "fieldtype": "Section Break",
+   "label": "Research & Activities"
+  },
+  {
+   "fieldname": "activities",
+   "fieldtype": "Table",
+   "label": "Activities",
+   "options": "Appraisal Activity Record"
+  },
+  {
+   "fieldname": "sb_245",
+   "fieldtype": "Section Break",
+   "label": "API Score"
+  },
+  {
+   "fieldname": "api_scores",
+   "fieldtype": "Table",
+   "label": "Category-wise Score",
+   "options": "API Score Detail"
+  },
+  {
+   "fieldname": "self_claimed_score",
+   "fieldtype": "Float",
+   "label": "Self Claimed Score",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verified_score",
+   "fieldtype": "Float",
+   "label": "Verified Score",
+   "precision": "2",
+   "bold": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_246",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "score_percentage",
+   "fieldtype": "Percent",
+   "label": "Score %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "performance_band",
+   "fieldtype": "Data",
+   "label": "Performance Band",
+   "read_only": 1
+  },
+  {
+   "fieldname": "increment_recommended",
+   "fieldtype": "Check",
+   "label": "Increment Recommended",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "sb_247",
+   "fieldtype": "Section Break",
+   "label": "Review"
+  },
+  {
+   "fieldname": "committee_remarks",
+   "fieldtype": "Table",
+   "label": "Committee Remarks",
+   "options": "Appraisal Committee Remark"
+  },
+  {
+   "fieldname": "self_assessment_note",
+   "fieldtype": "Text",
+   "label": "Self Assessment Note"
+  },
+  {
+   "fieldname": "hod_remark",
+   "fieldtype": "Text",
+   "label": "HOD Remark",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "principal_remark",
+   "fieldtype": "Text",
+   "label": "Principal Remark",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Faculty Self Appraisal",
+   "read_only": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Faculty Self Appraisal",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1
+  },
+  {
+   "role": "HOD",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1
+  },
+  {
+   "role": "Principal",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "instructor_name",
+ "search_fields": "instructor,academic_year",
+ "is_submittable": 1,
+ "track_changes": 1
+}

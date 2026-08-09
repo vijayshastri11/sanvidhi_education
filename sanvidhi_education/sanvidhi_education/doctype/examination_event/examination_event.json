@@ -1,0 +1,261 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:event_name",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "event_name",
+  "academic_year",
+  "academic_term",
+  "exam_type",
+  "cb_66",
+  "program",
+  "semester",
+  "from_date",
+  "to_date",
+  "status",
+  "sb_67",
+  "min_attendance_percentage",
+  "allow_condonation",
+  "condonation_min_percentage",
+  "cb_68",
+  "block_on_fee_dues",
+  "max_dues_allowed",
+  "sb_69",
+  "schedule",
+  "sb_70",
+  "grade_scheme",
+  "dummy_numbering",
+  "cb_71",
+  "double_valuation",
+  "moderation_percentage"
+ ],
+ "fields": [
+  {
+   "fieldname": "event_name",
+   "fieldtype": "Data",
+   "label": "Event Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "academic_year",
+   "fieldtype": "Link",
+   "label": "Academic Year",
+   "options": "Academic Year",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "academic_term",
+   "fieldtype": "Link",
+   "label": "Academic Term",
+   "options": "Academic Term"
+  },
+  {
+   "fieldname": "exam_type",
+   "fieldtype": "Select",
+   "label": "Exam Type",
+   "options": "Internal Assessment\nMid Semester\nEnd Semester\nPractical\nOral / Viva\nProject\nSupplementary\nRevaluation",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "default": "Internal Assessment"
+  },
+  {
+   "fieldname": "cb_66",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Link",
+   "label": "Programme",
+   "options": "Program",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "semester",
+   "fieldtype": "Int",
+   "label": "Semester"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nSchedule Published\nHall Tickets Issued\nIn Progress\nEvaluation\nResults Declared\nClosed",
+   "in_standard_filter": 1,
+   "in_list_view": 1,
+   "default": "Planned"
+  },
+  {
+   "fieldname": "sb_67",
+   "fieldtype": "Section Break",
+   "label": "Eligibility"
+  },
+  {
+   "fieldname": "min_attendance_percentage",
+   "fieldtype": "Percent",
+   "label": "Minimum Attendance %",
+   "default": "75"
+  },
+  {
+   "fieldname": "allow_condonation",
+   "fieldtype": "Check",
+   "label": "Allow Condonation",
+   "default": "1"
+  },
+  {
+   "fieldname": "condonation_min_percentage",
+   "fieldtype": "Percent",
+   "label": "Condonation Floor %",
+   "default": "65",
+   "depends_on": "allow_condonation"
+  },
+  {
+   "fieldname": "cb_68",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "block_on_fee_dues",
+   "fieldtype": "Check",
+   "label": "Block Hall Ticket on Fee Dues",
+   "default": "1"
+  },
+  {
+   "fieldname": "max_dues_allowed",
+   "fieldtype": "Currency",
+   "label": "Maximum Dues Allowed",
+   "depends_on": "block_on_fee_dues"
+  },
+  {
+   "fieldname": "sb_69",
+   "fieldtype": "Section Break",
+   "label": "Schedule"
+  },
+  {
+   "fieldname": "schedule",
+   "fieldtype": "Table",
+   "label": "Paper Schedule",
+   "options": "Exam Schedule Item"
+  },
+  {
+   "fieldname": "sb_70",
+   "fieldtype": "Section Break",
+   "label": "Grading"
+  },
+  {
+   "fieldname": "grade_scheme",
+   "fieldtype": "Link",
+   "label": "Grade Scheme",
+   "options": "Grade Scheme"
+  },
+  {
+   "fieldname": "dummy_numbering",
+   "fieldtype": "Check",
+   "label": "Use Dummy Numbering (Blind Valuation)"
+  },
+  {
+   "fieldname": "cb_71",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "double_valuation",
+   "fieldtype": "Check",
+   "label": "Double Valuation"
+  },
+  {
+   "fieldname": "moderation_percentage",
+   "fieldtype": "Percent",
+   "label": "Moderation Limit %",
+   "default": "5"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Examination Event",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Examination Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Principal",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "event_name",
+ "search_fields": "academic_year,exam_type,program"
+}

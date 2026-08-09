@@ -1,0 +1,21 @@
+{
+ "creation": "2026-08-09 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "owner": "Administrator",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Monthly",
+ "type": "Document Type",
+ "name": "Open Admission Applications",
+ "label": "Open Applications",
+ "document_type": "Admission Application",
+ "function": "Count",
+ "filters_json": "[[\"Admission Application\", \"application_status\", \"not in\", [\"Admitted\", \"Rejected\", \"Withdrawn\"], false]]",
+ "color": "#2490EF"
+}

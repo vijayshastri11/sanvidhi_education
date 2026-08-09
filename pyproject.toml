@@ -1,0 +1,54 @@
+[project]
+name = "sanvidhi_education"
+authors = [
+    { name = "Sanvidhi Tech Pvt. Ltd.", email = "support@sanvidhitech.com" }
+]
+description = "Campus operations for engineering institutes on ERPNext — admissions, timetable, examinations, accreditation, fees, laboratories, faculty appraisal, certificates and portals."
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # Frappe and ERPNext are provided by the bench, not by pip.
+]
+
+[project.urls]
+Homepage = "https://www.sanvidhitech.com"
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<17.0.0"
+erpnext = ">=15.0.0,<17.0.0"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B", "RUF"]
+ignore = [
+    "B017", # assertRaises(Exception)
+    "B023", # function definition does not bind loop variable
+    "B904", # raise without from inside except
+    "E101", # indentation contains mixed spaces and tabs
+    "E402", # module level import not at top of file
+    "E501", # line too long
+    "E741", # ambiguous variable name
+    "F401", # unused import
+    "F403", # wildcard imports
+    "F405", # undefined from star imports
+    "F722", # syntax error in forward annotation
+    "W191", # indentation contains tabs
+    "RUF001", # ambiguous unicode character
+    "RUF002",
+    "RUF003",
+    "UP030", # implicit references for positional format fields
+]
+typing-modules = ["frappe.types.DF"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
+docstring-code-format = true

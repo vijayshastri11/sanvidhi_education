@@ -1,0 +1,252 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "title",
+  "publication_type",
+  "instructor",
+  "employee",
+  "author_position",
+  "is_corresponding_author",
+  "department",
+  "cb_138",
+  "publication_year",
+  "journal_name",
+  "issn_isbn",
+  "doi",
+  "sb_139",
+  "indexing",
+  "impact_factor",
+  "citations",
+  "cb_140",
+  "co_authors",
+  "student_co_author",
+  "api_score",
+  "sb_141",
+  "attachment",
+  "url"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "ACC-PUB-.YYYY.-",
+   "default": "ACC-PUB-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "publication_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Journal Article\nConference Paper\nBook\nBook Chapter\nPatent\nCase Study\nOther",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "default": "Journal Article"
+  },
+  {
+   "fieldname": "instructor",
+   "fieldtype": "Link",
+   "label": "Primary Author (Faculty)",
+   "options": "Instructor",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "author_position",
+   "fieldtype": "Select",
+   "label": "Author Position",
+   "options": "First Author\nCo-Author\nCorresponding Author\nSupervisor",
+   "default": "First Author"
+  },
+  {
+   "fieldname": "is_corresponding_author",
+   "fieldtype": "Check",
+   "label": "Corresponding Author"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "cb_138",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "publication_year",
+   "fieldtype": "Int",
+   "label": "Year",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "journal_name",
+   "fieldtype": "Data",
+   "label": "Journal / Conference / Publisher"
+  },
+  {
+   "fieldname": "issn_isbn",
+   "fieldtype": "Data",
+   "label": "ISSN / ISBN"
+  },
+  {
+   "fieldname": "doi",
+   "fieldtype": "Data",
+   "label": "DOI"
+  },
+  {
+   "fieldname": "sb_139",
+   "fieldtype": "Section Break",
+   "label": "Indexing & Impact"
+  },
+  {
+   "fieldname": "indexing",
+   "fieldtype": "Select",
+   "label": "Indexing",
+   "options": "\nSCI\nSCIE\nSCOPUS\nWeb of Science\nUGC CARE\nESCI\nOther\nNot Indexed",
+   "default": ""
+  },
+  {
+   "fieldname": "impact_factor",
+   "fieldtype": "Float",
+   "label": "Impact Factor",
+   "precision": "3"
+  },
+  {
+   "fieldname": "citations",
+   "fieldtype": "Int",
+   "label": "Citations"
+  },
+  {
+   "fieldname": "cb_140",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "co_authors",
+   "fieldtype": "Small Text",
+   "label": "Co-authors"
+  },
+  {
+   "fieldname": "student_co_author",
+   "fieldtype": "Check",
+   "label": "Student Co-author"
+  },
+  {
+   "fieldname": "api_score",
+   "fieldtype": "Float",
+   "label": "API Score",
+   "precision": "2"
+  },
+  {
+   "fieldname": "sb_141",
+   "fieldtype": "Section Break",
+   "label": "Evidence"
+  },
+  {
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "label": "First Page / Certificate"
+  },
+  {
+   "fieldname": "url",
+   "fieldtype": "Data",
+   "label": "URL",
+   "options": "URL"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Research Publication",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "IQAC Coordinator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HOD",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "search_fields": "title,publication_year,instructor"
+}

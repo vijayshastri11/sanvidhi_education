@@ -1,0 +1,265 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "course",
+  "course_name",
+  "program",
+  "academic_year",
+  "cb_118",
+  "academic_term",
+  "semester",
+  "student_group",
+  "co_po_mapping",
+  "sb_119",
+  "direct_weightage",
+  "indirect_weightage",
+  "cb_120",
+  "course_exit_survey",
+  "students_considered",
+  "sb_121",
+  "attainment",
+  "average_attainment",
+  "cb_122",
+  "target_met_count",
+  "gap_analysis",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "ACC-COA-.YYYY.-",
+   "default": "ACC-COA-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "label": "Course",
+   "options": "Course",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "course_name",
+   "fieldtype": "Data",
+   "label": "Course Name",
+   "fetch_from": "course.course_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Link",
+   "label": "Programme",
+   "options": "Program",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "academic_year",
+   "fieldtype": "Link",
+   "label": "Academic Year",
+   "options": "Academic Year",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_118",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "academic_term",
+   "fieldtype": "Link",
+   "label": "Academic Term",
+   "options": "Academic Term"
+  },
+  {
+   "fieldname": "semester",
+   "fieldtype": "Int",
+   "label": "Semester"
+  },
+  {
+   "fieldname": "student_group",
+   "fieldtype": "Link",
+   "label": "Student Group",
+   "options": "Student Group"
+  },
+  {
+   "fieldname": "co_po_mapping",
+   "fieldtype": "Link",
+   "label": "CO PO Mapping",
+   "options": "CO PO Mapping"
+  },
+  {
+   "fieldname": "sb_119",
+   "fieldtype": "Section Break",
+   "label": "Computation Basis"
+  },
+  {
+   "fieldname": "direct_weightage",
+   "fieldtype": "Percent",
+   "label": "Direct Assessment Weightage",
+   "default": "80",
+   "reqd": 1
+  },
+  {
+   "fieldname": "indirect_weightage",
+   "fieldtype": "Percent",
+   "label": "Indirect (Survey) Weightage",
+   "default": "20",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_120",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "course_exit_survey",
+   "fieldtype": "Link",
+   "label": "Course Exit Survey",
+   "options": "Course Exit Survey"
+  },
+  {
+   "fieldname": "students_considered",
+   "fieldtype": "Int",
+   "label": "Students Considered",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_121",
+   "fieldtype": "Section Break",
+   "label": "Attainment"
+  },
+  {
+   "fieldname": "attainment",
+   "fieldtype": "Table",
+   "label": "CO Attainment",
+   "options": "CO Attainment Detail"
+  },
+  {
+   "fieldname": "average_attainment",
+   "fieldtype": "Float",
+   "label": "Average CO Attainment",
+   "precision": "2",
+   "bold": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_122",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target_met_count",
+   "fieldtype": "Int",
+   "label": "COs Meeting Target",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gap_analysis",
+   "fieldtype": "Text",
+   "label": "Gap Analysis & Action Plan"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "CO Attainment",
+   "read_only": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "CO Attainment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "IQAC Coordinator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HOD",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "search_fields": "course,academic_year",
+ "is_submittable": 1,
+ "track_changes": 1
+}

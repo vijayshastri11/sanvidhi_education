@@ -1,0 +1,22 @@
+{
+ "creation": "2026-08-09 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "owner": "Administrator",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Monthly",
+ "type": "Document Type",
+ "name": "Fee Outstanding",
+ "label": "Fee Outstanding",
+ "document_type": "Fee Assignment",
+ "function": "Sum",
+ "aggregate_function_based_on": "outstanding_amount",
+ "filters_json": "[[\"Fee Assignment\", \"docstatus\", \"=\", 1, false]]",
+ "color": "#E03636"
+}

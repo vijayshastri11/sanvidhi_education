@@ -1,0 +1,268 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "laboratory",
+  "incident_date",
+  "student",
+  "student_name",
+  "cb_219",
+  "student_group",
+  "reported_by",
+  "liability",
+  "company",
+  "sb_220",
+  "items",
+  "total_recovery_amount",
+  "sb_221",
+  "recovery_mode",
+  "status",
+  "cb_222",
+  "fee_assignment",
+  "journal_entry",
+  "income_account",
+  "waiver_reason",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "LAB-BRK-.YYYY.-",
+   "default": "LAB-BRK-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "laboratory",
+   "fieldtype": "Link",
+   "label": "Laboratory",
+   "options": "Laboratory",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "incident_date",
+   "fieldtype": "Date",
+   "label": "Incident Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "Student"
+  },
+  {
+   "fieldname": "student_name",
+   "fieldtype": "Data",
+   "label": "Student Name",
+   "read_only": 1,
+   "fetch_from": "student.student_name"
+  },
+  {
+   "fieldname": "cb_219",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "student_group",
+   "fieldtype": "Link",
+   "label": "Student Group",
+   "options": "Student Group"
+  },
+  {
+   "fieldname": "reported_by",
+   "fieldtype": "Link",
+   "label": "Reported By",
+   "options": "Instructor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "liability",
+   "fieldtype": "Select",
+   "label": "Liability",
+   "options": "Student\nBatch (shared)\nInstitute\nSupplier Warranty",
+   "reqd": 1,
+   "default": "Student"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Institute",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_220",
+   "fieldtype": "Section Break",
+   "label": "Items Damaged"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Breakage Item"
+  },
+  {
+   "fieldname": "total_recovery_amount",
+   "fieldtype": "Currency",
+   "label": "Total Recovery Amount",
+   "bold": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_221",
+   "fieldtype": "Section Break",
+   "label": "Recovery"
+  },
+  {
+   "fieldname": "recovery_mode",
+   "fieldtype": "Select",
+   "label": "Recovery Mode",
+   "options": "Add to Fee Assignment\nCash Receipt\nCaution Money Adjustment\nWaived",
+   "reqd": 1,
+   "default": "Add to Fee Assignment"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Reported\nApproved\nRecovered\nWaived",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "default": "Reported"
+  },
+  {
+   "fieldname": "cb_222",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fee_assignment",
+   "fieldtype": "Link",
+   "label": "Fee Assignment",
+   "options": "Fee Assignment",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "income_account",
+   "fieldtype": "Link",
+   "label": "Recovery Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "waiver_reason",
+   "fieldtype": "Small Text",
+   "label": "Waiver Reason",
+   "depends_on": "eval:doc.recovery_mode=='Waived'"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Breakage Recovery",
+   "read_only": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Breakage Recovery",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Lab Incharge",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Fee Officer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "student_name",
+ "is_submittable": 1,
+ "track_changes": 1
+}

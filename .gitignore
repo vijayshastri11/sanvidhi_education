@@ -1,0 +1,13 @@
+.DS_Store
+*.pyc
+__pycache__/
+*.egg-info/
+build/
+dist/
+node_modules/
+.venv/
+venv/
+.idea/
+.vscode/
+*.log
+sanvidhi_education/docs/current

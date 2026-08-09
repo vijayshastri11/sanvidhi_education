@@ -1,0 +1,281 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "instructor",
+  "course",
+  "student_group",
+  "cb_235",
+  "academic_year",
+  "academic_term",
+  "feedback_date",
+  "feedback_round",
+  "sb_236",
+  "responses_received",
+  "students_enrolled",
+  "response_rate",
+  "cb_237",
+  "average_score",
+  "normalised_score",
+  "grade_band",
+  "sb_238",
+  "subject_knowledge",
+  "communication",
+  "punctuality",
+  "cb_239",
+  "syllabus_coverage",
+  "student_engagement",
+  "doubt_clearing",
+  "sb_240",
+  "qualitative_summary",
+  "hod_remark"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "FAC-FB-.YYYY.-",
+   "default": "FAC-FB-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "instructor",
+   "fieldtype": "Link",
+   "label": "Instructor",
+   "options": "Instructor",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "label": "Course",
+   "options": "Course",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "student_group",
+   "fieldtype": "Link",
+   "label": "Student Group",
+   "options": "Student Group"
+  },
+  {
+   "fieldname": "cb_235",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "academic_year",
+   "fieldtype": "Link",
+   "label": "Academic Year",
+   "options": "Academic Year",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "academic_term",
+   "fieldtype": "Link",
+   "label": "Academic Term",
+   "options": "Academic Term"
+  },
+  {
+   "fieldname": "feedback_date",
+   "fieldtype": "Date",
+   "label": "Feedback Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "feedback_round",
+   "fieldtype": "Select",
+   "label": "Round",
+   "options": "Mid Term\nEnd Term\nExit Survey",
+   "default": "Mid Term"
+  },
+  {
+   "fieldname": "sb_236",
+   "fieldtype": "Section Break",
+   "label": "Scores"
+  },
+  {
+   "fieldname": "responses_received",
+   "fieldtype": "Int",
+   "label": "Responses Received",
+   "reqd": 1
+  },
+  {
+   "fieldname": "students_enrolled",
+   "fieldtype": "Int",
+   "label": "Students Enrolled"
+  },
+  {
+   "fieldname": "response_rate",
+   "fieldtype": "Percent",
+   "label": "Response Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_237",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "average_score",
+   "fieldtype": "Float",
+   "label": "Average Score (out of 5)",
+   "reqd": 1,
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "normalised_score",
+   "fieldtype": "Float",
+   "label": "Normalised Score (out of 100)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "grade_band",
+   "fieldtype": "Data",
+   "label": "Grade Band",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_238",
+   "fieldtype": "Section Break",
+   "label": "Detail"
+  },
+  {
+   "fieldname": "subject_knowledge",
+   "fieldtype": "Float",
+   "label": "Subject Knowledge",
+   "precision": "2"
+  },
+  {
+   "fieldname": "communication",
+   "fieldtype": "Float",
+   "label": "Communication",
+   "precision": "2"
+  },
+  {
+   "fieldname": "punctuality",
+   "fieldtype": "Float",
+   "label": "Punctuality",
+   "precision": "2"
+  },
+  {
+   "fieldname": "cb_239",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "syllabus_coverage",
+   "fieldtype": "Float",
+   "label": "Syllabus Coverage",
+   "precision": "2"
+  },
+  {
+   "fieldname": "student_engagement",
+   "fieldtype": "Float",
+   "label": "Student Engagement",
+   "precision": "2"
+  },
+  {
+   "fieldname": "doubt_clearing",
+   "fieldtype": "Float",
+   "label": "Doubt Clearing",
+   "precision": "2"
+  },
+  {
+   "fieldname": "sb_240",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "qualitative_summary",
+   "fieldtype": "Text",
+   "label": "Qualitative Summary (Anonymised)"
+  },
+  {
+   "fieldname": "hod_remark",
+   "fieldtype": "Small Text",
+   "label": "HOD Remark"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Student Feedback Score",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "IQAC Coordinator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HOD",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

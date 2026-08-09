@@ -1,0 +1,204 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:experiment_id",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "experiment_id",
+  "course",
+  "experiment_number",
+  "experiment_title",
+  "cb_203",
+  "laboratory",
+  "duration_hours",
+  "course_outcome",
+  "is_active",
+  "sb_204",
+  "objective",
+  "apparatus_required",
+  "procedure_document",
+  "sb_205",
+  "consumables",
+  "estimated_cost_per_batch",
+  "sb_206",
+  "hazard_class",
+  "safety_instructions"
+ ],
+ "fields": [
+  {
+   "fieldname": "experiment_id",
+   "fieldtype": "Data",
+   "label": "Experiment ID",
+   "reqd": 1,
+   "unique": 1,
+   "description": "e.g. CS301L-EXP1"
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "label": "Course",
+   "options": "Course",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "experiment_number",
+   "fieldtype": "Int",
+   "label": "Experiment Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "experiment_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_203",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "laboratory",
+   "fieldtype": "Link",
+   "label": "Laboratory",
+   "options": "Laboratory",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "duration_hours",
+   "fieldtype": "Float",
+   "label": "Duration (Hours)",
+   "default": "2"
+  },
+  {
+   "fieldname": "course_outcome",
+   "fieldtype": "Link",
+   "label": "Mapped Course Outcome",
+   "options": "Course Outcome"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_204",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "objective",
+   "fieldtype": "Text",
+   "label": "Objective"
+  },
+  {
+   "fieldname": "apparatus_required",
+   "fieldtype": "Small Text",
+   "label": "Apparatus Required"
+  },
+  {
+   "fieldname": "procedure_document",
+   "fieldtype": "Attach",
+   "label": "Procedure Document"
+  },
+  {
+   "fieldname": "sb_205",
+   "fieldtype": "Section Break",
+   "label": "Consumables per Batch"
+  },
+  {
+   "fieldname": "consumables",
+   "fieldtype": "Table",
+   "label": "Consumables",
+   "options": "Experiment Consumable"
+  },
+  {
+   "fieldname": "estimated_cost_per_batch",
+   "fieldtype": "Currency",
+   "label": "Estimated Cost / Batch",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_206",
+   "fieldtype": "Section Break",
+   "label": "Safety"
+  },
+  {
+   "fieldname": "hazard_class",
+   "fieldtype": "Data",
+   "label": "Hazard Class"
+  },
+  {
+   "fieldname": "safety_instructions",
+   "fieldtype": "Text",
+   "label": "Safety Instructions"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Lab Experiment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Lab Incharge",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "experiment_title",
+ "search_fields": "course,experiment_number"
+}

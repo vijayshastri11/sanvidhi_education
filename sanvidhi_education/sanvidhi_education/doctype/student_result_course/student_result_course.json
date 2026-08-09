@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "course",
+  "course_name",
+  "credits",
+  "internal_marks",
+  "external_marks",
+  "total_marks",
+  "grade",
+  "grade_point",
+  "credit_points",
+  "course_status",
+  "attempt_number"
+ ],
+ "fields": [
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "label": "Course",
+   "options": "Course",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "course_name",
+   "fieldtype": "Data",
+   "label": "Course Name",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "credits",
+   "fieldtype": "Float",
+   "label": "Credits",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "internal_marks",
+   "fieldtype": "Float",
+   "label": "Internal",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "external_marks",
+   "fieldtype": "Float",
+   "label": "External",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "total_marks",
+   "fieldtype": "Float",
+   "label": "Total",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "grade",
+   "fieldtype": "Data",
+   "label": "Grade",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "grade_point",
+   "fieldtype": "Float",
+   "label": "GP",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "credit_points",
+   "fieldtype": "Float",
+   "label": "Credit Points",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "course_status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pass\nFail\nAbsent\nExempted\nBacklog Cleared",
+   "in_list_view": 1,
+   "columns": 1,
+   "default": "Pass"
+  },
+  {
+   "fieldname": "attempt_number",
+   "fieldtype": "Int",
+   "label": "Attempt",
+   "default": "1"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Student Result Course",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

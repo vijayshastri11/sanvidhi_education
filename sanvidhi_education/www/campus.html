@@ -1,0 +1,293 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="campus-shell">
+
+	<h2>{{ student_name }}</h2>
+
+	{% if students | length > 1 %}
+	<div class="campus-switcher">
+		Viewing:
+		{% for s in students %}
+			{% if s.name == student %}
+				<b>{{ s.student_name }}</b>
+			{% else %}
+				<a href="/campus/{{ active_page }}?student={{ s.name }}">{{ s.student_name }}</a>
+			{% endif %}
+			{% if not loop.last %}·{% endif %}
+		{% endfor %}
+	</div>
+	{% endif %}
+
+	<nav class="campus-nav">
+		{% for slug, label in pages %}
+		<a href="/campus/{{ slug }}?student={{ student }}"
+		   class="{{ 'active' if slug == active_page }}">{{ label }}</a>
+		{% endfor %}
+	</nav>
+
+	{# ------------------------------------------------------------ overview #}
+	{% if active_page == "overview" %}
+		<div class="campus-kpis">
+			<div class="campus-kpi {{ 'warn' if data.attendance and data.attendance < 75 }}">
+				<div class="value">{{ "%.1f"|format(data.attendance or 0) }}%</div>
+				<div class="label">Attendance</div>
+			</div>
+			<div class="campus-kpi">
+				<div class="value">{{ data.result.sgpa or "—" }}</div>
+				<div class="label">Latest SGPA</div>
+			</div>
+			<div class="campus-kpi">
+				<div class="value">{{ data.result.cgpa or "—" }}</div>
+				<div class="label">CGPA</div>
+			</div>
+			<div class="campus-kpi {{ 'warn' if data.fees.outstanding_amount }}">
+				<div class="value">{{ frappe.utils.fmt_money(data.fees.outstanding_amount or 0) }}</div>
+				<div class="label">Fee outstanding</div>
+			</div>
+		</div>
+
+		<div class="campus-card">
+			<h4>Enrolment</h4>
+			<table class="campus-table">
+				<tr><th>Programme</th><td>{{ data.enrollment.program or "—" }}</td></tr>
+				<tr><th>Academic year</th><td>{{ data.enrollment.academic_year or "—" }}</td></tr>
+				<tr><th>Batch</th><td>{{ data.enrollment.student_batch_name or "—" }}</td></tr>
+				<tr><th>Backlogs</th><td>{{ data.result.backlog_count or 0 }}</td></tr>
+				<tr><th>Open certificate requests</th><td>{{ data.open_requests }}</td></tr>
+			</table>
+		</div>
+
+	{# ---------------------------------------------------------- attendance #}
+	{% elif active_page == "attendance" %}
+		<div class="campus-card">
+			<h4>Course-wise attendance</h4>
+			{% if data.summary %}
+			<table class="campus-table">
+				<thead><tr>
+					<th>Course</th><th class="num">Held</th>
+					<th class="num">Present</th><th class="num">%</th>
+				</tr></thead>
+				<tbody>
+				{% for row in data.summary %}
+					<tr>
+						<td>{{ row.course }}</td>
+						<td class="num">{{ row.held }}</td>
+						<td class="num">{{ row.present }}</td>
+						<td class="num">
+							<span class="campus-pill {{ 'campus-pill--ok' if row.percentage >= 75 else 'campus-pill--due' }}">
+								{{ row.percentage }}%
+							</span>
+						</td>
+					</tr>
+				{% endfor %}
+				</tbody>
+			</table>
+			{% else %}
+			<p class="campus-empty">No attendance recorded yet.</p>
+			{% endif %}
+		</div>
+
+		<div class="campus-card">
+			<h4>Recent sessions</h4>
+			{% if data.recent %}
+			<table class="campus-table">
+				<thead><tr><th>Date</th><th>Course</th><th>Status</th></tr></thead>
+				<tbody>
+				{% for row in data.recent %}
+					<tr>
+						<td>{{ frappe.format(row.date, {"fieldtype": "Date"}) }}</td>
+						<td>{{ row.course or "—" }}</td>
+						<td>{{ row.status }}</td>
+					</tr>
+				{% endfor %}
+				</tbody>
+			</table>
+			{% else %}
+			<p class="campus-empty">Nothing to show.</p>
+			{% endif %}
+		</div>
+
+	{# ------------------------------------------------------------- results #}
+	{% elif active_page == "results" %}
+		{% if data.results %}
+			{% for result in data.results %}
+			<div class="campus-card">
+				<h4>Semester {{ result.semester }} — {{ result.result_status }}</h4>
+				<div class="campus-kpis">
+					<div class="campus-kpi"><div class="value">{{ result.sgpa }}</div><div class="label">SGPA</div></div>
+					<div class="campus-kpi"><div class="value">{{ result.cgpa }}</div><div class="label">CGPA</div></div>
+					<div class="campus-kpi"><div class="value">{{ result.credits_earned }}/{{ result.total_credits }}</div><div class="label">Credits</div></div>
+					<div class="campus-kpi"><div class="value">{{ result.class_awarded or "—" }}</div><div class="label">Class</div></div>
+				</div>
+				<table class="campus-table">
+					<thead><tr>
+						<th>Course</th><th class="num">Credits</th>
+						<th class="num">Marks</th><th>Grade</th><th>Status</th>
+					</tr></thead>
+					<tbody>
+					{% for course in result.courses %}
+						<tr>
+							<td>{{ course.course_name or course.course }}</td>
+							<td class="num">{{ course.credits }}</td>
+							<td class="num">{{ course.total_marks }}</td>
+							<td>{{ course.grade }}</td>
+							<td>
+								<span class="campus-pill {{ 'campus-pill--ok' if course.course_status == 'Pass' else 'campus-pill--due' }}">
+									{{ course.course_status }}
+								</span>
+							</td>
+						</tr>
+					{% endfor %}
+					</tbody>
+				</table>
+			</div>
+			{% endfor %}
+		{% else %}
+			<p class="campus-empty">No published results yet.</p>
+		{% endif %}
+
+	{# ---------------------------------------------------------------- fees #}
+	{% elif active_page == "fees" %}
+		{% if data.assignments %}
+			{% for assignment in data.assignments %}
+			<div class="campus-card">
+				<h4>{{ assignment.academic_year }} — {{ assignment.program }}</h4>
+				<table class="campus-table">
+					<tr><th>Gross fee</th><td class="num">{{ frappe.utils.fmt_money(assignment.gross_fee) }}</td></tr>
+					<tr><th>Concession and scholarship</th><td class="num">− {{ frappe.utils.fmt_money(assignment.total_relief) }}</td></tr>
+					<tr><th>Net payable</th><td class="num"><b>{{ frappe.utils.fmt_money(assignment.net_payable) }}</b></td></tr>
+					<tr><th>Paid</th><td class="num">{{ frappe.utils.fmt_money(assignment.total_paid) }}</td></tr>
+					<tr><th>Outstanding</th><td class="num"><b>{{ frappe.utils.fmt_money(assignment.outstanding_amount) }}</b></td></tr>
+				</table>
+
+				<table class="campus-table" style="margin-top:0.75rem">
+					<thead><tr>
+						<th>Instalment</th><th>Due</th><th class="num">Amount</th>
+						<th class="num">Paid</th><th class="num">Balance</th><th>Status</th>
+					</tr></thead>
+					<tbody>
+					{% for row in assignment.instalments %}
+						<tr>
+							<td>{{ row.label or row.instalment_number }}</td>
+							<td>{{ frappe.format(row.due_date, {"fieldtype": "Date"}) }}</td>
+							<td class="num">{{ frappe.utils.fmt_money(row.amount) }}</td>
+							<td class="num">{{ frappe.utils.fmt_money(row.paid_amount) }}</td>
+							<td class="num">{{ frappe.utils.fmt_money(row.outstanding) }}</td>
+							<td>
+								<span class="campus-pill {{ 'campus-pill--ok' if row.status == 'Paid' else ('campus-pill--due' if row.status == 'Overdue' else 'campus-pill--wait') }}">
+									{{ row.status }}
+								</span>
+							</td>
+						</tr>
+					{% endfor %}
+					</tbody>
+				</table>
+			</div>
+			{% endfor %}
+		{% else %}
+			<p class="campus-empty">No fee record found.</p>
+		{% endif %}
+
+	{# -------------------------------------------------------- certificates #}
+	{% elif active_page == "certificates" %}
+		<div class="campus-card">
+			<h4>Request a certificate</h4>
+			<select id="se-certificate-type" class="form-control" style="max-width:22rem">
+				{% for row in data.types %}
+				<option value="{{ row.name }}">
+					{{ row.certificate_name }} — {{ row.sla_days }} working day(s)
+					{%- if row.fee_amount %}, fee {{ frappe.utils.fmt_money(row.fee_amount) }}{% endif %}
+				</option>
+				{% endfor %}
+			</select>
+			<input id="se-certificate-purpose" class="form-control" style="max-width:22rem;margin-top:0.5rem"
+			       placeholder="Purpose (optional)">
+			<button class="btn btn-primary btn-sm" style="margin-top:0.6rem" id="se-request-certificate">
+				Submit request
+			</button>
+		</div>
+
+		<div class="campus-card">
+			<h4>My requests</h4>
+			{% if data.requests %}
+			<table class="campus-table">
+				<thead><tr>
+					<th>Reference</th><th>Certificate</th><th>Requested</th>
+					<th>Due</th><th>Status</th>
+				</tr></thead>
+				<tbody>
+				{% for row in data.requests %}
+					<tr>
+						<td>{{ row.name }}</td>
+						<td>{{ row.certificate_type }}</td>
+						<td>{{ frappe.format(row.request_date, {"fieldtype": "Date"}) }}</td>
+						<td>{{ frappe.format(row.due_on, {"fieldtype": "Date"}) }}</td>
+						<td>
+							<span class="campus-pill {{ 'campus-pill--ok' if row.workflow_state == 'Issued' else 'campus-pill--wait' }}">
+								{{ row.workflow_state }}
+							</span>
+						</td>
+					</tr>
+				{% endfor %}
+				</tbody>
+			</table>
+			{% else %}
+			<p class="campus-empty">No requests yet.</p>
+			{% endif %}
+		</div>
+
+	{# -------------------------------------------------------------- notices #}
+	{% elif active_page == "notices" %}
+		{% if data.notices %}
+			{% for notice in data.notices %}
+			<div class="campus-card">
+				<h4>{{ notice.title }}</h4>
+				<div class="text-muted small">
+					{{ notice.notice_type }} · {{ frappe.format(notice.notice_date, {"fieldtype": "Date"}) }}
+				</div>
+				<div style="margin-top:0.6rem">{{ notice.content }}</div>
+				{% if notice.attachment %}
+				<div style="margin-top:0.5rem"><a href="{{ notice.attachment }}">Download attachment</a></div>
+				{% endif %}
+			</div>
+			{% endfor %}
+		{% else %}
+			<p class="campus-empty">No notices at the moment.</p>
+		{% endif %}
+	{% endif %}
+
+</div>
+
+<script>
+frappe.ready(function () {
+	const button = document.getElementById("se-request-certificate");
+	if (!button) return;
+
+	button.addEventListener("click", function () {
+		button.disabled = true;
+		frappe.call({
+			method: "sanvidhi_education.www.campus.request_certificate",
+			args: {
+				student: "{{ student }}",
+				certificate_type: document.getElementById("se-certificate-type").value,
+				purpose: document.getElementById("se-certificate-purpose").value,
+			},
+			callback: function (r) {
+				if (r.message) {
+					frappe.msgprint("Request " + r.message + " submitted.");
+					setTimeout(() => window.location.reload(), 1200);
+				} else {
+					button.disabled = false;
+				}
+			},
+			error: function () {
+				button.disabled = false;
+			},
+		});
+	});
+});
+</script>
+{% endblock %}

@@ -1,0 +1,270 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:equipment_code",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "equipment_code",
+  "equipment_name",
+  "custodian",
+  "laboratory",
+  "asset",
+  "cb_197",
+  "item_code",
+  "serial_number",
+  "make_model",
+  "quantity",
+  "status",
+  "sb_198",
+  "purchase_date",
+  "purchase_value",
+  "supplier",
+  "cb_199",
+  "purchase_order",
+  "warranty_expiry",
+  "under_amc",
+  "amc_expiry",
+  "sb_200",
+  "requires_calibration",
+  "calibration_frequency_months",
+  "cb_201",
+  "last_calibration_date",
+  "next_calibration_date",
+  "sb_202",
+  "funding_source",
+  "grant_reference"
+ ],
+ "fields": [
+  {
+   "fieldname": "equipment_code",
+   "fieldtype": "Data",
+   "label": "Equipment Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "equipment_name",
+   "fieldtype": "Data",
+   "label": "Equipment Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "custodian",
+   "fieldtype": "Link",
+   "label": "Custodian",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "laboratory",
+   "fieldtype": "Link",
+   "label": "Laboratory",
+   "options": "Laboratory",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "asset",
+   "fieldtype": "Link",
+   "label": "ERPNext Asset",
+   "options": "Asset",
+   "description": "Links depreciation, custodian and disposal to the Fixed Asset register"
+  },
+  {
+   "fieldname": "cb_197",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "serial_number",
+   "fieldtype": "Data",
+   "label": "Serial Number"
+  },
+  {
+   "fieldname": "make_model",
+   "fieldtype": "Data",
+   "label": "Make / Model"
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Int",
+   "label": "Quantity",
+   "default": "1"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Working\nUnder Maintenance\nCalibration Due\nFaulty\nCondemned\nDisposed",
+   "in_standard_filter": 1,
+   "in_list_view": 1,
+   "default": "Working"
+  },
+  {
+   "fieldname": "sb_198",
+   "fieldtype": "Section Break",
+   "label": "Purchase"
+  },
+  {
+   "fieldname": "purchase_date",
+   "fieldtype": "Date",
+   "label": "Purchase Date"
+  },
+  {
+   "fieldname": "purchase_value",
+   "fieldtype": "Currency",
+   "label": "Purchase Value"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "cb_199",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purchase_order",
+   "fieldtype": "Link",
+   "label": "Purchase Order",
+   "options": "Purchase Order"
+  },
+  {
+   "fieldname": "warranty_expiry",
+   "fieldtype": "Date",
+   "label": "Warranty Expiry"
+  },
+  {
+   "fieldname": "under_amc",
+   "fieldtype": "Check",
+   "label": "Under AMC"
+  },
+  {
+   "fieldname": "amc_expiry",
+   "fieldtype": "Date",
+   "label": "AMC Expiry",
+   "depends_on": "under_amc"
+  },
+  {
+   "fieldname": "sb_200",
+   "fieldtype": "Section Break",
+   "label": "Calibration"
+  },
+  {
+   "fieldname": "requires_calibration",
+   "fieldtype": "Check",
+   "label": "Requires Calibration"
+  },
+  {
+   "fieldname": "calibration_frequency_months",
+   "fieldtype": "Int",
+   "label": "Calibration Frequency (Months)",
+   "depends_on": "requires_calibration"
+  },
+  {
+   "fieldname": "cb_201",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_calibration_date",
+   "fieldtype": "Date",
+   "label": "Last Calibration",
+   "depends_on": "requires_calibration"
+  },
+  {
+   "fieldname": "next_calibration_date",
+   "fieldtype": "Date",
+   "label": "Next Calibration",
+   "read_only": 1,
+   "depends_on": "requires_calibration"
+  },
+  {
+   "fieldname": "sb_202",
+   "fieldtype": "Section Break",
+   "label": "Funding"
+  },
+  {
+   "fieldname": "funding_source",
+   "fieldtype": "Select",
+   "label": "Funding Source",
+   "options": "Institute\nAICTE MODROB\nDST / SERB Grant\nTEQIP\nWorld Bank\nCSR\nDonation\nOther",
+   "default": "Institute"
+  },
+  {
+   "fieldname": "grant_reference",
+   "fieldtype": "Data",
+   "label": "Grant Reference"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Lab Equipment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Lab Incharge",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HOD",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "equipment_name",
+ "search_fields": "equipment_name,laboratory"
+}

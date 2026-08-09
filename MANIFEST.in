@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include sanvidhi_education *.css
+recursive-include sanvidhi_education *.csv
+recursive-include sanvidhi_education *.html
+recursive-include sanvidhi_education *.ico
+recursive-include sanvidhi_education *.js
+recursive-include sanvidhi_education *.json
+recursive-include sanvidhi_education *.md
+recursive-include sanvidhi_education *.png
+recursive-include sanvidhi_education *.py
+recursive-include sanvidhi_education *.svg
+recursive-include sanvidhi_education *.txt
+recursive-exclude sanvidhi_education *.pyc

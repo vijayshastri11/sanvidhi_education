@@ -1,0 +1,96 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "exam_name",
+  "roll_number",
+  "exam_year",
+  "marks_obtained",
+  "total_marks",
+  "percentile",
+  "all_india_rank",
+  "state_rank",
+  "score_verified"
+ ],
+ "fields": [
+  {
+   "fieldname": "exam_name",
+   "fieldtype": "Select",
+   "label": "Exam",
+   "options": "JEE Main\nJEE Advanced\nMHT-CET\nGATE\nState CET\nInstitute Test\nOther",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "default": "JEE Main"
+  },
+  {
+   "fieldname": "roll_number",
+   "fieldtype": "Data",
+   "label": "Roll Number",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "exam_year",
+   "fieldtype": "Int",
+   "label": "Year",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "marks_obtained",
+   "fieldtype": "Float",
+   "label": "Marks",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "total_marks",
+   "fieldtype": "Float",
+   "label": "Out Of",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "percentile",
+   "fieldtype": "Float",
+   "label": "Percentile",
+   "precision": "4",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "all_india_rank",
+   "fieldtype": "Int",
+   "label": "AIR",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "state_rank",
+   "fieldtype": "Int",
+   "label": "State Rank"
+  },
+  {
+   "fieldname": "score_verified",
+   "fieldtype": "Check",
+   "label": "Verified"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Entrance Score",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

@@ -1,0 +1,257 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:lab_code",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "lab_code",
+  "lab_name",
+  "department",
+  "program",
+  "cb_191",
+  "room",
+  "capacity",
+  "batch_size",
+  "is_active",
+  "sb_192",
+  "lab_incharge",
+  "lab_assistant",
+  "cb_193",
+  "company",
+  "cost_center",
+  "sb_194",
+  "warehouse",
+  "default_expense_account",
+  "cb_195",
+  "item_group",
+  "annual_consumable_budget",
+  "sb_196",
+  "safety_certificate_expiry",
+  "last_audit_date",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "lab_code",
+   "fieldtype": "Data",
+   "label": "Lab Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "lab_name",
+   "fieldtype": "Data",
+   "label": "Lab Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Link",
+   "label": "Primary Programme",
+   "options": "Program"
+  },
+  {
+   "fieldname": "cb_191",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "room",
+   "fieldtype": "Link",
+   "label": "Room",
+   "options": "Room"
+  },
+  {
+   "fieldname": "capacity",
+   "fieldtype": "Int",
+   "label": "Student Capacity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "batch_size",
+   "fieldtype": "Int",
+   "label": "Practical Batch Size",
+   "default": "20"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_192",
+   "fieldtype": "Section Break",
+   "label": "Ownership"
+  },
+  {
+   "fieldname": "lab_incharge",
+   "fieldtype": "Link",
+   "label": "Lab In-charge",
+   "options": "Instructor"
+  },
+  {
+   "fieldname": "lab_assistant",
+   "fieldtype": "Link",
+   "label": "Lab Assistant",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "cb_193",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Institute",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center",
+   "reqd": 1,
+   "description": "Every indent, issue and breakage posts against this cost centre"
+  },
+  {
+   "fieldname": "sb_194",
+   "fieldtype": "Section Break",
+   "label": "Stock"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Consumable Warehouse",
+   "options": "Warehouse",
+   "reqd": 1,
+   "description": "Warehouse from which consumables are issued for this lab"
+  },
+  {
+   "fieldname": "default_expense_account",
+   "fieldtype": "Link",
+   "label": "Consumption Expense Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cb_195",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item_group",
+   "fieldtype": "Link",
+   "label": "Default Item Group",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "annual_consumable_budget",
+   "fieldtype": "Currency",
+   "label": "Annual Consumable Budget"
+  },
+  {
+   "fieldname": "sb_196",
+   "fieldtype": "Section Break",
+   "label": "Compliance"
+  },
+  {
+   "fieldname": "safety_certificate_expiry",
+   "fieldtype": "Date",
+   "label": "Safety Certificate Expiry"
+  },
+  {
+   "fieldname": "last_audit_date",
+   "fieldtype": "Date",
+   "label": "Last Audit Date"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Laboratory",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Lab Incharge",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HOD",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "lab_name",
+ "search_fields": "lab_name,department"
+}

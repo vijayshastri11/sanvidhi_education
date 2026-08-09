@@ -1,0 +1,245 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:certificate_code",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "certificate_code",
+  "certificate_name",
+  "category",
+  "cb_255",
+  "issuing_authority",
+  "approver_role",
+  "is_active",
+  "student_can_request",
+  "sb_256",
+  "requires_no_dues",
+  "requires_hod_approval",
+  "one_per_student",
+  "cb_257",
+  "sla_days",
+  "validity_days",
+  "original_issued_once",
+  "sb_258",
+  "fee_amount",
+  "fee_category",
+  "cb_259",
+  "income_account",
+  "item_code",
+  "sb_260",
+  "print_format",
+  "required_documents",
+  "body_template"
+ ],
+ "fields": [
+  {
+   "fieldname": "certificate_code",
+   "fieldtype": "Data",
+   "label": "Certificate Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "certificate_name",
+   "fieldtype": "Data",
+   "label": "Certificate Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Category",
+   "options": "Bonafide\nTransfer Certificate\nMigration Certificate\nCharacter Certificate\nDuplicate Marksheet\nCourse Completion\nInternship / NOC\nGap Certificate\nMedium of Instruction\nFee Structure Certificate\nOther",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "default": "Bonafide"
+  },
+  {
+   "fieldname": "cb_255",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "issuing_authority",
+   "fieldtype": "Data",
+   "label": "Issuing Authority",
+   "default": "Principal"
+  },
+  {
+   "fieldname": "approver_role",
+   "fieldtype": "Link",
+   "label": "Approver Role",
+   "options": "Role"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "student_can_request",
+   "fieldtype": "Check",
+   "label": "Student Can Request from Portal",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_256",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "fieldname": "requires_no_dues",
+   "fieldtype": "Check",
+   "label": "Requires No Dues Certificate"
+  },
+  {
+   "fieldname": "requires_hod_approval",
+   "fieldtype": "Check",
+   "label": "Requires HOD Approval"
+  },
+  {
+   "fieldname": "one_per_student",
+   "fieldtype": "Check",
+   "label": "Only One Active Certificate per Student"
+  },
+  {
+   "fieldname": "cb_257",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sla_days",
+   "fieldtype": "Int",
+   "label": "SLA (Working Days)",
+   "default": "3"
+  },
+  {
+   "fieldname": "validity_days",
+   "fieldtype": "Int",
+   "label": "Validity (Days)",
+   "description": "0 = no expiry"
+  },
+  {
+   "fieldname": "original_issued_once",
+   "fieldtype": "Check",
+   "label": "Original Issued Only Once"
+  },
+  {
+   "fieldname": "sb_258",
+   "fieldtype": "Section Break",
+   "label": "Fee"
+  },
+  {
+   "fieldname": "fee_amount",
+   "fieldtype": "Currency",
+   "label": "Fee Amount"
+  },
+  {
+   "fieldname": "fee_category",
+   "fieldtype": "Link",
+   "label": "Fee Head",
+   "options": "Fee Category"
+  },
+  {
+   "fieldname": "cb_259",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "income_account",
+   "fieldtype": "Link",
+   "label": "Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "sb_260",
+   "fieldtype": "Section Break",
+   "label": "Template"
+  },
+  {
+   "fieldname": "print_format",
+   "fieldtype": "Link",
+   "label": "Print Format",
+   "options": "Print Format"
+  },
+  {
+   "fieldname": "required_documents",
+   "fieldtype": "Small Text",
+   "label": "Required Documents"
+  },
+  {
+   "fieldname": "body_template",
+   "fieldtype": "Text Editor",
+   "label": "Body Template",
+   "description": "Jinja template. Available: student, certificate, institute"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Certificate Type",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Certificate Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Student",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "certificate_name"
+}

@@ -1,0 +1,225 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:scheme_name",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "scheme_name",
+  "scheme_type",
+  "reservation_category",
+  "cb_150",
+  "concession_basis",
+  "percentage",
+  "fixed_amount",
+  "is_active",
+  "sb_151",
+  "applicable_heads",
+  "sb_152",
+  "max_family_income",
+  "min_percentage_required",
+  "requires_annual_renewal",
+  "cb_153",
+  "max_beneficiaries",
+  "current_beneficiaries",
+  "approver_role",
+  "sb_154",
+  "expense_account",
+  "cost_center",
+  "government_reimbursable"
+ ],
+ "fields": [
+  {
+   "fieldname": "scheme_name",
+   "fieldtype": "Data",
+   "label": "Scheme Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "scheme_type",
+   "fieldtype": "Select",
+   "label": "Scheme Type",
+   "options": "TFW\nEWS\nManagement Concession\nStaff Ward\nSibling\nMerit\nSports\nDefence Ward\nOther",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "default": "TFW"
+  },
+  {
+   "fieldname": "reservation_category",
+   "fieldtype": "Link",
+   "label": "Linked Category",
+   "options": "Reservation Category"
+  },
+  {
+   "fieldname": "cb_150",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "concession_basis",
+   "fieldtype": "Select",
+   "label": "Concession Basis",
+   "options": "Percentage of Total Fee\nPercentage of Selected Heads\nFixed Amount",
+   "reqd": 1,
+   "default": "Percentage of Total Fee"
+  },
+  {
+   "fieldname": "percentage",
+   "fieldtype": "Percent",
+   "label": "Percentage",
+   "depends_on": "eval:doc.concession_basis!='Fixed Amount'"
+  },
+  {
+   "fieldname": "fixed_amount",
+   "fieldtype": "Currency",
+   "label": "Fixed Amount",
+   "depends_on": "eval:doc.concession_basis=='Fixed Amount'"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_151",
+   "fieldtype": "Section Break",
+   "label": "Applicable Heads"
+  },
+  {
+   "fieldname": "applicable_heads",
+   "fieldtype": "Table",
+   "label": "Applicable Fee Heads",
+   "options": "Concession Head",
+   "depends_on": "eval:doc.concession_basis=='Percentage of Selected Heads'"
+  },
+  {
+   "fieldname": "sb_152",
+   "fieldtype": "Section Break",
+   "label": "Eligibility & Control"
+  },
+  {
+   "fieldname": "max_family_income",
+   "fieldtype": "Currency",
+   "label": "Maximum Family Income"
+  },
+  {
+   "fieldname": "min_percentage_required",
+   "fieldtype": "Percent",
+   "label": "Minimum Qualifying %"
+  },
+  {
+   "fieldname": "requires_annual_renewal",
+   "fieldtype": "Check",
+   "label": "Requires Annual Renewal",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb_153",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_beneficiaries",
+   "fieldtype": "Int",
+   "label": "Maximum Beneficiaries per Year"
+  },
+  {
+   "fieldname": "current_beneficiaries",
+   "fieldtype": "Int",
+   "label": "Current Beneficiaries",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approver_role",
+   "fieldtype": "Link",
+   "label": "Approver Role",
+   "options": "Role"
+  },
+  {
+   "fieldname": "sb_154",
+   "fieldtype": "Section Break",
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "expense_account",
+   "fieldtype": "Link",
+   "label": "Concession Expense Account",
+   "options": "Account",
+   "description": "Concession is booked here rather than reducing revenue, so gross fee remains auditable"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "government_reimbursable",
+   "fieldtype": "Check",
+   "label": "Government Reimbursable"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Concession Scheme",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Fee Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Principal",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "scheme_name"
+}

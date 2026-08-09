@@ -1,0 +1,256 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "student",
+  "student_name",
+  "mentor",
+  "cb_283",
+  "meeting_date",
+  "academic_year",
+  "meeting_type",
+  "mode",
+  "sb_284",
+  "attendance_percentage",
+  "last_sgpa",
+  "cb_285",
+  "backlog_count",
+  "fee_outstanding",
+  "sb_286",
+  "discussion_points",
+  "action_plan",
+  "next_meeting_date",
+  "cb_287",
+  "parent_informed",
+  "parent_remark",
+  "escalate_to_hod",
+  "visible_to_parent"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "PRT-MEN-.YYYY.-",
+   "default": "PRT-MEN-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "Student",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "student_name",
+   "fieldtype": "Data",
+   "label": "Student Name",
+   "read_only": 1,
+   "fetch_from": "student.student_name"
+  },
+  {
+   "fieldname": "mentor",
+   "fieldtype": "Link",
+   "label": "Mentor",
+   "options": "Instructor",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_283",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "meeting_date",
+   "fieldtype": "Date",
+   "label": "Meeting Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "academic_year",
+   "fieldtype": "Link",
+   "label": "Academic Year",
+   "options": "Academic Year"
+  },
+  {
+   "fieldname": "meeting_type",
+   "fieldtype": "Select",
+   "label": "Meeting Type",
+   "options": "Routine\nAcademic Concern\nAttendance Shortage\nDisciplinary\nPersonal\nParent Meeting\nCareer Guidance",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "default": "Routine"
+  },
+  {
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "label": "Mode",
+   "options": "In Person\nPhone\nVideo Call\nEmail",
+   "default": "In Person"
+  },
+  {
+   "fieldname": "sb_284",
+   "fieldtype": "Section Break",
+   "label": "Snapshot"
+  },
+  {
+   "fieldname": "attendance_percentage",
+   "fieldtype": "Percent",
+   "label": "Attendance %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_sgpa",
+   "fieldtype": "Float",
+   "label": "Last SGPA",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_285",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "backlog_count",
+   "fieldtype": "Int",
+   "label": "Backlogs",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fee_outstanding",
+   "fieldtype": "Currency",
+   "label": "Fee Outstanding",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_286",
+   "fieldtype": "Section Break",
+   "label": "Discussion"
+  },
+  {
+   "fieldname": "discussion_points",
+   "fieldtype": "Text",
+   "label": "Discussion Points",
+   "reqd": 1
+  },
+  {
+   "fieldname": "action_plan",
+   "fieldtype": "Text",
+   "label": "Action Plan"
+  },
+  {
+   "fieldname": "next_meeting_date",
+   "fieldtype": "Date",
+   "label": "Next Meeting Date"
+  },
+  {
+   "fieldname": "cb_287",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "parent_informed",
+   "fieldtype": "Check",
+   "label": "Parent Informed"
+  },
+  {
+   "fieldname": "parent_remark",
+   "fieldtype": "Small Text",
+   "label": "Parent Remark"
+  },
+  {
+   "fieldname": "escalate_to_hod",
+   "fieldtype": "Check",
+   "label": "Escalate to HOD"
+  },
+  {
+   "fieldname": "visible_to_parent",
+   "fieldtype": "Check",
+   "label": "Visible on Parent Portal",
+   "default": "1"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Student Mentor Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HOD",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Guardian",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "student_name"
+}

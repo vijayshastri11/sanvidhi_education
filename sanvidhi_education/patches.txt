@@ -1,0 +1,6 @@
+[pre_model_sync]
+
+[post_model_sync]
+sanvidhi_education.patches.v1_0.create_roles
+sanvidhi_education.patches.v1_0.seed_masters
+sanvidhi_education.patches.v1_0.install_workflows

@@ -1,0 +1,339 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "student",
+  "student_name",
+  "roll_number",
+  "program",
+  "cb_102",
+  "academic_year",
+  "academic_term",
+  "semester",
+  "result_processing",
+  "grade_scheme",
+  "sb_103",
+  "courses",
+  "sb_104",
+  "total_credits",
+  "credits_earned",
+  "total_grade_points",
+  "cb_105",
+  "sgpa",
+  "cgpa",
+  "percentage",
+  "sb_106",
+  "result_status",
+  "backlog_count",
+  "cb_107",
+  "class_awarded",
+  "is_published",
+  "result_withheld",
+  "withheld_reason",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "EXM-RES-.YYYY.-",
+   "default": "EXM-RES-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "Student",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "student_name",
+   "fieldtype": "Data",
+   "label": "Student Name",
+   "read_only": 1,
+   "fetch_from": "student.student_name"
+  },
+  {
+   "fieldname": "roll_number",
+   "fieldtype": "Data",
+   "label": "Roll Number"
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Link",
+   "label": "Programme",
+   "options": "Program",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_102",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "academic_year",
+   "fieldtype": "Link",
+   "label": "Academic Year",
+   "options": "Academic Year",
+   "reqd": 1
+  },
+  {
+   "fieldname": "academic_term",
+   "fieldtype": "Link",
+   "label": "Academic Term",
+   "options": "Academic Term",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "semester",
+   "fieldtype": "Int",
+   "label": "Semester",
+   "reqd": 1
+  },
+  {
+   "fieldname": "result_processing",
+   "fieldtype": "Link",
+   "label": "Result Processing",
+   "options": "Result Processing",
+   "read_only": 1
+  },
+  {
+   "fieldname": "grade_scheme",
+   "fieldtype": "Link",
+   "label": "Grade Scheme",
+   "options": "Grade Scheme",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_103",
+   "fieldtype": "Section Break",
+   "label": "Courses"
+  },
+  {
+   "fieldname": "courses",
+   "fieldtype": "Table",
+   "label": "Courses",
+   "options": "Student Result Course"
+  },
+  {
+   "fieldname": "sb_104",
+   "fieldtype": "Section Break",
+   "label": "Summary"
+  },
+  {
+   "fieldname": "total_credits",
+   "fieldtype": "Float",
+   "label": "Credits Registered",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "credits_earned",
+   "fieldtype": "Float",
+   "label": "Credits Earned",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_grade_points",
+   "fieldtype": "Float",
+   "label": "Total Grade Points",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_105",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sgpa",
+   "fieldtype": "Float",
+   "label": "SGPA",
+   "precision": "3",
+   "bold": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cgpa",
+   "fieldtype": "Float",
+   "label": "CGPA",
+   "precision": "3",
+   "bold": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "percentage",
+   "fieldtype": "Float",
+   "label": "Percentage",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_106",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "result_status",
+   "fieldtype": "Select",
+   "label": "Result Status",
+   "options": "Pass\nFail\nATKT / Backlog\nWithheld\nAbsent",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1,
+   "default": "Pass"
+  },
+  {
+   "fieldname": "backlog_count",
+   "fieldtype": "Int",
+   "label": "Backlog Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_107",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "class_awarded",
+   "fieldtype": "Data",
+   "label": "Class Awarded",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_published",
+   "fieldtype": "Check",
+   "label": "Published to Portal",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "result_withheld",
+   "fieldtype": "Check",
+   "label": "Result Withheld",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "withheld_reason",
+   "fieldtype": "Small Text",
+   "label": "Withheld Reason",
+   "allow_on_submit": 1,
+   "depends_on": "result_withheld"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Student Result",
+   "read_only": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Student Result",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Examination Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Student",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Guardian",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "student_name",
+ "search_fields": "student,academic_term,sgpa",
+ "is_submittable": 1,
+ "track_changes": 1
+}

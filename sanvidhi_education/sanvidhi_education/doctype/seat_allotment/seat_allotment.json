@@ -1,0 +1,173 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "admission_cycle",
+  "counselling_round",
+  "allotment_date",
+  "cb_34",
+  "allotment_source",
+  "merit_list",
+  "import_file",
+  "sb_35",
+  "entries",
+  "total_allotted",
+  "total_reported",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "ADM-ALLOT-.YYYY.-",
+   "default": "ADM-ALLOT-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "admission_cycle",
+   "fieldtype": "Link",
+   "label": "Admission Cycle",
+   "options": "Admission Cycle",
+   "reqd": 1
+  },
+  {
+   "fieldname": "counselling_round",
+   "fieldtype": "Link",
+   "label": "Counselling Round",
+   "options": "Counselling Round",
+   "reqd": 1
+  },
+  {
+   "fieldname": "allotment_date",
+   "fieldtype": "Date",
+   "label": "Allotment Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "cb_34",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allotment_source",
+   "fieldtype": "Select",
+   "label": "Allotment Source",
+   "options": "Merit List\nCAP Import\nManual",
+   "reqd": 1,
+   "default": "Merit List"
+  },
+  {
+   "fieldname": "merit_list",
+   "fieldtype": "Link",
+   "label": "Merit List",
+   "options": "Merit List",
+   "depends_on": "eval:doc.allotment_source=='Merit List'"
+  },
+  {
+   "fieldname": "import_file",
+   "fieldtype": "Attach",
+   "label": "CAP Allotment File",
+   "depends_on": "eval:doc.allotment_source=='CAP Import'",
+   "description": "CSV with columns: application, program, category, cap_seat_id"
+  },
+  {
+   "fieldname": "sb_35",
+   "fieldtype": "Section Break",
+   "label": "Allotments"
+  },
+  {
+   "fieldname": "entries",
+   "fieldtype": "Table",
+   "label": "Allotments",
+   "options": "Seat Allotment Entry"
+  },
+  {
+   "fieldname": "total_allotted",
+   "fieldtype": "Int",
+   "label": "Total Allotted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_reported",
+   "fieldtype": "Int",
+   "label": "Total Reported",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Seat Allotment",
+   "read_only": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Seat Allotment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Admission Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "is_submittable": 1,
+ "track_changes": 1
+}

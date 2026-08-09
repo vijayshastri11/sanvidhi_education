@@ -1,0 +1,385 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "student",
+  "student_name",
+  "program",
+  "roll_number",
+  "cb_261",
+  "certificate_type",
+  "request_date",
+  "required_by",
+  "copies",
+  "delivery_mode",
+  "sb_262",
+  "purpose",
+  "requested_via",
+  "addressed_to",
+  "additional_details",
+  "sb_263",
+  "documents",
+  "sb_264",
+  "no_dues_certificate",
+  "outstanding_dues",
+  "cb_265",
+  "hod_approved",
+  "hod_approved_by",
+  "sb_266",
+  "fee_amount",
+  "fee_status",
+  "cb_267",
+  "sales_invoice",
+  "payment_reference",
+  "sb_268",
+  "workflow_state",
+  "assigned_to",
+  "due_on",
+  "cb_269",
+  "issued_certificate",
+  "rejection_reason",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CRT-REQ-.YYYY.-",
+   "default": "CRT-REQ-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "Student",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "student_name",
+   "fieldtype": "Data",
+   "label": "Student Name",
+   "read_only": 1,
+   "fetch_from": "student.student_name"
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Link",
+   "label": "Programme",
+   "options": "Program"
+  },
+  {
+   "fieldname": "roll_number",
+   "fieldtype": "Data",
+   "label": "Roll Number"
+  },
+  {
+   "fieldname": "cb_261",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "certificate_type",
+   "fieldtype": "Link",
+   "label": "Certificate Type",
+   "options": "Certificate Type",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "request_date",
+   "fieldtype": "Date",
+   "label": "Request Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "required_by",
+   "fieldtype": "Date",
+   "label": "Required By"
+  },
+  {
+   "fieldname": "copies",
+   "fieldtype": "Select",
+   "label": "Copies",
+   "options": "1\n2\n3",
+   "default": "1"
+  },
+  {
+   "fieldname": "delivery_mode",
+   "fieldtype": "Select",
+   "label": "Delivery Mode",
+   "options": "Collect in Person\nEmail (Digitally Signed)\nPost\nDigiLocker",
+   "default": "Collect in Person"
+  },
+  {
+   "fieldname": "sb_262",
+   "fieldtype": "Section Break",
+   "label": "Purpose"
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Small Text",
+   "label": "Purpose",
+   "reqd": 1
+  },
+  {
+   "fieldname": "requested_via",
+   "fieldtype": "Select",
+   "label": "Requested Via",
+   "options": "Desk\nPortal\nCounter\nEmail",
+   "read_only": 1,
+   "default": "Desk"
+  },
+  {
+   "fieldname": "addressed_to",
+   "fieldtype": "Data",
+   "label": "Addressed To"
+  },
+  {
+   "fieldname": "additional_details",
+   "fieldtype": "Text",
+   "label": "Additional Details"
+  },
+  {
+   "fieldname": "sb_263",
+   "fieldtype": "Section Break",
+   "label": "Supporting Documents"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents",
+   "options": "Application Document"
+  },
+  {
+   "fieldname": "sb_264",
+   "fieldtype": "Section Break",
+   "label": "Clearance"
+  },
+  {
+   "fieldname": "no_dues_certificate",
+   "fieldtype": "Link",
+   "label": "No Dues Certificate",
+   "options": "No Dues Certificate"
+  },
+  {
+   "fieldname": "outstanding_dues",
+   "fieldtype": "Currency",
+   "label": "Outstanding Dues",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_265",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hod_approved",
+   "fieldtype": "Check",
+   "label": "HOD Approved",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "hod_approved_by",
+   "fieldtype": "Link",
+   "label": "HOD Approved By",
+   "options": "User",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "sb_266",
+   "fieldtype": "Section Break",
+   "label": "Fee"
+  },
+  {
+   "fieldname": "fee_amount",
+   "fieldtype": "Currency",
+   "label": "Fee Amount",
+   "read_only": 1,
+   "fetch_from": "certificate_type.fee_amount"
+  },
+  {
+   "fieldname": "fee_status",
+   "fieldtype": "Select",
+   "label": "Fee Status",
+   "options": "Not Applicable\nUnpaid\nPaid\nWaived",
+   "allow_on_submit": 1,
+   "default": "Not Applicable"
+  },
+  {
+   "fieldname": "cb_267",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "payment_reference",
+   "fieldtype": "Data",
+   "label": "Payment Reference",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "sb_268",
+   "fieldtype": "Section Break",
+   "label": "Processing"
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSubmitted\nUnder Verification\nApproved\nIssued\nRejected\nCancelled",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Draft"
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "label": "Assigned To",
+   "options": "User",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "due_on",
+   "fieldtype": "Date",
+   "label": "SLA Due On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_269",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "issued_certificate",
+   "fieldtype": "Link",
+   "label": "Issued Certificate",
+   "options": "Issued Certificate",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection Reason",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Certificate Request",
+   "read_only": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Certificate Request",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Certificate Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Student",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1
+  },
+  {
+   "role": "Guardian",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "student_name",
+ "search_fields": "student,certificate_type,workflow_state",
+ "is_submittable": 1,
+ "track_changes": 1
+}

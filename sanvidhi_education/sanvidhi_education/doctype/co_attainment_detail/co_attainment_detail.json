@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "course_outcome",
+  "co_code",
+  "students_above_threshold",
+  "students_assessed",
+  "direct_percentage",
+  "direct_attainment",
+  "indirect_attainment",
+  "final_attainment",
+  "target_level",
+  "target_met"
+ ],
+ "fields": [
+  {
+   "fieldname": "course_outcome",
+   "fieldtype": "Link",
+   "label": "Course Outcome",
+   "options": "Course Outcome",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "co_code",
+   "fieldtype": "Data",
+   "label": "CO",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "students_above_threshold",
+   "fieldtype": "Int",
+   "label": "Above Threshold",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "students_assessed",
+   "fieldtype": "Int",
+   "label": "Assessed",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "direct_percentage",
+   "fieldtype": "Float",
+   "label": "Direct %",
+   "read_only": 1,
+   "precision": "2",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "direct_attainment",
+   "fieldtype": "Float",
+   "label": "Direct Level",
+   "read_only": 1,
+   "precision": "2",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "indirect_attainment",
+   "fieldtype": "Float",
+   "label": "Indirect Level",
+   "read_only": 1,
+   "precision": "2",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "final_attainment",
+   "fieldtype": "Float",
+   "label": "Final Level",
+   "read_only": 1,
+   "precision": "2",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "target_level",
+   "fieldtype": "Float",
+   "label": "Target",
+   "read_only": 1,
+   "precision": "2",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "target_met",
+   "fieldtype": "Check",
+   "label": "Met",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "CO Attainment Detail",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

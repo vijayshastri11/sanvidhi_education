@@ -1,0 +1,174 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:scheme_name",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "scheme_name",
+  "university",
+  "effective_from_year",
+  "cb_62",
+  "max_grade_point",
+  "passing_grade_point",
+  "is_default",
+  "sb_63",
+  "grades",
+  "sb_64",
+  "first_class_distinction_cgpa",
+  "first_class_cgpa",
+  "cb_65",
+  "second_class_cgpa",
+  "pass_class_cgpa"
+ ],
+ "fields": [
+  {
+   "fieldname": "scheme_name",
+   "fieldtype": "Data",
+   "label": "Scheme Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "university",
+   "fieldtype": "Link",
+   "label": "University / Affiliation",
+   "options": "Company"
+  },
+  {
+   "fieldname": "effective_from_year",
+   "fieldtype": "Data",
+   "label": "Effective From Year"
+  },
+  {
+   "fieldname": "cb_62",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_grade_point",
+   "fieldtype": "Float",
+   "label": "Maximum Grade Point",
+   "default": "10",
+   "reqd": 1
+  },
+  {
+   "fieldname": "passing_grade_point",
+   "fieldtype": "Float",
+   "label": "Passing Grade Point",
+   "default": "4",
+   "reqd": 1
+  },
+  {
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "label": "Default Scheme"
+  },
+  {
+   "fieldname": "sb_63",
+   "fieldtype": "Section Break",
+   "label": "Grades"
+  },
+  {
+   "fieldname": "grades",
+   "fieldtype": "Table",
+   "label": "Grades",
+   "options": "Grade Scheme Detail"
+  },
+  {
+   "fieldname": "sb_64",
+   "fieldtype": "Section Break",
+   "label": "Class / Division"
+  },
+  {
+   "fieldname": "first_class_distinction_cgpa",
+   "fieldtype": "Float",
+   "label": "First Class with Distinction (CGPA >=)",
+   "default": "7.75"
+  },
+  {
+   "fieldname": "first_class_cgpa",
+   "fieldtype": "Float",
+   "label": "First Class (CGPA >=)",
+   "default": "6.75"
+  },
+  {
+   "fieldname": "cb_65",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "second_class_cgpa",
+   "fieldtype": "Float",
+   "label": "Second Class (CGPA >=)",
+   "default": "6"
+  },
+  {
+   "fieldname": "pass_class_cgpa",
+   "fieldtype": "Float",
+   "label": "Pass Class (CGPA >=)",
+   "default": "5"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Grade Scheme",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Examination Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "scheme_name"
+}

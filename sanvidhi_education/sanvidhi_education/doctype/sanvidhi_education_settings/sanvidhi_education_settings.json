@@ -1,0 +1,311 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_general",
+  "default_company",
+  "current_academic_year",
+  "current_academic_term",
+  "cb_289",
+  "default_grade_scheme",
+  "default_holiday_list",
+  "institute_short_name",
+  "sb_attendance",
+  "min_attendance_percentage",
+  "condonation_floor_percentage",
+  "cb_291",
+  "attendance_alert_threshold",
+  "send_attendance_alerts",
+  "sb_fees",
+  "block_hall_ticket_on_dues",
+  "max_dues_allowed",
+  "cb_293",
+  "auto_apply_late_fee",
+  "fee_reminder_days_before",
+  "sb_accreditation",
+  "co_target_attainment_level",
+  "co_threshold_percentage",
+  "cb_295",
+  "direct_weightage",
+  "indirect_weightage",
+  "sb_certificates",
+  "certificate_number_prefix",
+  "verification_base_url",
+  "cb_297",
+  "digital_signature",
+  "institute_seal",
+  "sb_portal",
+  "enable_student_portal",
+  "enable_guardian_portal",
+  "cb_299",
+  "show_unpublished_results",
+  "portal_support_email",
+  "sb_lms",
+  "sync_with_lms",
+  "lms_auto_enroll"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_general",
+   "fieldtype": "Section Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "default_company",
+   "fieldtype": "Link",
+   "label": "Default Institute",
+   "options": "Company"
+  },
+  {
+   "fieldname": "current_academic_year",
+   "fieldtype": "Link",
+   "label": "Current Academic Year",
+   "options": "Academic Year"
+  },
+  {
+   "fieldname": "current_academic_term",
+   "fieldtype": "Link",
+   "label": "Current Academic Term",
+   "options": "Academic Term"
+  },
+  {
+   "fieldname": "cb_289",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_grade_scheme",
+   "fieldtype": "Link",
+   "label": "Default Grade Scheme",
+   "options": "Grade Scheme"
+  },
+  {
+   "fieldname": "default_holiday_list",
+   "fieldtype": "Link",
+   "label": "Default Holiday List",
+   "options": "Holiday List"
+  },
+  {
+   "fieldname": "institute_short_name",
+   "fieldtype": "Data",
+   "label": "Institute Short Name"
+  },
+  {
+   "fieldname": "sb_attendance",
+   "fieldtype": "Section Break",
+   "label": "Attendance & Eligibility"
+  },
+  {
+   "fieldname": "min_attendance_percentage",
+   "fieldtype": "Percent",
+   "label": "Minimum Attendance %",
+   "default": "75"
+  },
+  {
+   "fieldname": "condonation_floor_percentage",
+   "fieldtype": "Percent",
+   "label": "Condonation Floor %",
+   "default": "65"
+  },
+  {
+   "fieldname": "cb_291",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "attendance_alert_threshold",
+   "fieldtype": "Percent",
+   "label": "Parent Alert Below %",
+   "default": "70"
+  },
+  {
+   "fieldname": "send_attendance_alerts",
+   "fieldtype": "Check",
+   "label": "Send Weekly Attendance Alerts",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_fees",
+   "fieldtype": "Section Break",
+   "label": "Fees"
+  },
+  {
+   "fieldname": "block_hall_ticket_on_dues",
+   "fieldtype": "Check",
+   "label": "Block Hall Ticket on Fee Dues",
+   "default": "1"
+  },
+  {
+   "fieldname": "max_dues_allowed",
+   "fieldtype": "Currency",
+   "label": "Maximum Dues Allowed"
+  },
+  {
+   "fieldname": "cb_293",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auto_apply_late_fee",
+   "fieldtype": "Check",
+   "label": "Auto Apply Late Fee Daily",
+   "default": "1"
+  },
+  {
+   "fieldname": "fee_reminder_days_before",
+   "fieldtype": "Int",
+   "label": "Fee Reminder Days Before Due",
+   "default": "7"
+  },
+  {
+   "fieldname": "sb_accreditation",
+   "fieldtype": "Section Break",
+   "label": "Accreditation"
+  },
+  {
+   "fieldname": "co_target_attainment_level",
+   "fieldtype": "Float",
+   "label": "Default CO Target Level",
+   "default": "2"
+  },
+  {
+   "fieldname": "co_threshold_percentage",
+   "fieldtype": "Percent",
+   "label": "Default CO Marks Threshold %",
+   "default": "50"
+  },
+  {
+   "fieldname": "cb_295",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "direct_weightage",
+   "fieldtype": "Percent",
+   "label": "Direct Assessment Weightage",
+   "default": "80"
+  },
+  {
+   "fieldname": "indirect_weightage",
+   "fieldtype": "Percent",
+   "label": "Indirect Survey Weightage",
+   "default": "20"
+  },
+  {
+   "fieldname": "sb_certificates",
+   "fieldtype": "Section Break",
+   "label": "Certificates"
+  },
+  {
+   "fieldname": "certificate_number_prefix",
+   "fieldtype": "Data",
+   "label": "Certificate Number Prefix",
+   "default": "CERT"
+  },
+  {
+   "fieldname": "verification_base_url",
+   "fieldtype": "Data",
+   "label": "Verification Base URL",
+   "default": "/verify-certificate"
+  },
+  {
+   "fieldname": "cb_297",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "digital_signature",
+   "fieldtype": "Attach Image",
+   "label": "Digital Signature Image"
+  },
+  {
+   "fieldname": "institute_seal",
+   "fieldtype": "Attach Image",
+   "label": "Institute Seal"
+  },
+  {
+   "fieldname": "sb_portal",
+   "fieldtype": "Section Break",
+   "label": "Portal"
+  },
+  {
+   "fieldname": "enable_student_portal",
+   "fieldtype": "Check",
+   "label": "Enable Student Portal",
+   "default": "1"
+  },
+  {
+   "fieldname": "enable_guardian_portal",
+   "fieldtype": "Check",
+   "label": "Enable Parent Portal",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb_299",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "show_unpublished_results",
+   "fieldtype": "Check",
+   "label": "Show Unpublished Results"
+  },
+  {
+   "fieldname": "portal_support_email",
+   "fieldtype": "Data",
+   "label": "Portal Support Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "sb_lms",
+   "fieldtype": "Section Break",
+   "label": "Frappe Learning"
+  },
+  {
+   "fieldname": "sync_with_lms",
+   "fieldtype": "Check",
+   "label": "Sync Courses with Frappe Learning",
+   "description": "Creates / links LMS Courses when Course Enrollments are made"
+  },
+  {
+   "fieldname": "lms_auto_enroll",
+   "fieldtype": "Check",
+   "label": "Auto-enroll Students in LMS Batch"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Sanvidhi Education Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1
+}

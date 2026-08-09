@@ -1,0 +1,162 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:outcome_id",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "outcome_id",
+  "po_code",
+  "outcome_type",
+  "cb_108",
+  "program",
+  "department",
+  "is_active",
+  "sb_109",
+  "statement",
+  "graduate_attribute"
+ ],
+ "fields": [
+  {
+   "fieldname": "outcome_id",
+   "fieldtype": "Data",
+   "label": "Outcome ID",
+   "reqd": 1,
+   "unique": 1,
+   "description": "e.g. CSE-PO1"
+  },
+  {
+   "fieldname": "po_code",
+   "fieldtype": "Data",
+   "label": "PO Code",
+   "reqd": 1,
+   "description": "PO1 ... PO12, PSO1 ...",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "outcome_type",
+   "fieldtype": "Select",
+   "label": "Outcome Type",
+   "options": "Programme Outcome\nProgramme Specific Outcome\nProgramme Educational Objective",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "default": "Programme Outcome"
+  },
+  {
+   "fieldname": "cb_108",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Link",
+   "label": "Programme",
+   "options": "Program",
+   "in_standard_filter": 1,
+   "description": "Leave blank for institute-wide graduate attributes"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_109",
+   "fieldtype": "Section Break",
+   "label": "Statement"
+  },
+  {
+   "fieldname": "statement",
+   "fieldtype": "Text",
+   "label": "Statement",
+   "reqd": 1
+  },
+  {
+   "fieldname": "graduate_attribute",
+   "fieldtype": "Data",
+   "label": "NBA Graduate Attribute"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Program Outcome",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "IQAC Coordinator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HOD",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "statement",
+ "search_fields": "po_code,program"
+}

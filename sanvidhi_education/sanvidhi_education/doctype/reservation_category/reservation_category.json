@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:category_code",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "category_code",
+  "category_name",
+  "category_type",
+  "cb_5",
+  "reservation_percentage",
+  "relaxation_percentage",
+  "fee_concession_applicable",
+  "default_concession_scheme",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "category_code",
+   "fieldtype": "Data",
+   "label": "Category Code",
+   "reqd": 1,
+   "unique": 1,
+   "description": "OPEN, SC, ST, OBC, EWS, TFW, NRI ..."
+  },
+  {
+   "fieldname": "category_name",
+   "fieldtype": "Data",
+   "label": "Category Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "category_type",
+   "fieldtype": "Select",
+   "label": "Category Type",
+   "options": "Social Reservation\nEconomic Reservation\nInstitutional Quota\nMinority\nOther",
+   "default": "Social Reservation"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reservation_percentage",
+   "fieldtype": "Percent",
+   "label": "Reservation %"
+  },
+  {
+   "fieldname": "relaxation_percentage",
+   "fieldtype": "Percent",
+   "label": "Cut-off Relaxation %",
+   "description": "Relaxation allowed on the general cut-off for this category"
+  },
+  {
+   "fieldname": "fee_concession_applicable",
+   "fieldtype": "Check",
+   "label": "Fee Concession Applicable"
+  },
+  {
+   "fieldname": "default_concession_scheme",
+   "fieldtype": "Link",
+   "label": "Default Concession Scheme",
+   "options": "Concession Scheme",
+   "depends_on": "fee_concession_applicable"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Reservation Category",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Admission Officer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "category_name"
+}

@@ -1,0 +1,238 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "examination_event",
+  "student",
+  "student_name",
+  "program",
+  "cb_72",
+  "roll_number",
+  "seat_number",
+  "issue_date",
+  "qr_code",
+  "sb_73",
+  "attendance_percentage",
+  "outstanding_dues",
+  "eligibility_status",
+  "cb_74",
+  "condonation_granted",
+  "condonation_approved_by",
+  "override_reason",
+  "sb_75",
+  "papers",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "EXM-HT-.YYYY.-",
+   "default": "EXM-HT-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "examination_event",
+   "fieldtype": "Link",
+   "label": "Examination Event",
+   "options": "Examination Event",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "Student",
+   "reqd": 1
+  },
+  {
+   "fieldname": "student_name",
+   "fieldtype": "Data",
+   "label": "Student Name",
+   "read_only": 1,
+   "fetch_from": "student.student_name"
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Link",
+   "label": "Programme",
+   "options": "Program",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_72",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "roll_number",
+   "fieldtype": "Data",
+   "label": "Roll Number"
+  },
+  {
+   "fieldname": "seat_number",
+   "fieldtype": "Data",
+   "label": "Seat Number"
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "Issue Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "qr_code",
+   "fieldtype": "Data",
+   "label": "Verification Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_73",
+   "fieldtype": "Section Break",
+   "label": "Eligibility"
+  },
+  {
+   "fieldname": "attendance_percentage",
+   "fieldtype": "Percent",
+   "label": "Attendance %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "outstanding_dues",
+   "fieldtype": "Currency",
+   "label": "Outstanding Dues",
+   "read_only": 1
+  },
+  {
+   "fieldname": "eligibility_status",
+   "fieldtype": "Select",
+   "label": "Eligibility",
+   "options": "Eligible\nCondonation Required\nBlocked - Attendance\nBlocked - Fees\nBlocked - Discipline",
+   "read_only": 1,
+   "in_list_view": 1,
+   "default": "Eligible"
+  },
+  {
+   "fieldname": "cb_74",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "condonation_granted",
+   "fieldtype": "Check",
+   "label": "Condonation Granted"
+  },
+  {
+   "fieldname": "condonation_approved_by",
+   "fieldtype": "Link",
+   "label": "Condonation Approved By",
+   "options": "User",
+   "depends_on": "condonation_granted"
+  },
+  {
+   "fieldname": "override_reason",
+   "fieldtype": "Small Text",
+   "label": "Override Reason"
+  },
+  {
+   "fieldname": "sb_75",
+   "fieldtype": "Section Break",
+   "label": "Papers"
+  },
+  {
+   "fieldname": "papers",
+   "fieldtype": "Table",
+   "label": "Papers",
+   "options": "Hall Ticket Course"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Hall Ticket",
+   "read_only": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Hall Ticket",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Examination Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Student",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "student_name",
+ "search_fields": "student,examination_event",
+ "is_submittable": 1,
+ "track_changes": 1
+}

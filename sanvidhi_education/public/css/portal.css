@@ -1,0 +1,61 @@
+/* Parent and student portal */
+
+.campus-shell {
+	max-width: 62rem;
+	margin: 0 auto;
+	padding: 1.5rem 1rem 3rem;
+}
+.campus-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-bottom: 1.5rem;
+	border-bottom: 1px solid var(--border-color);
+	padding-bottom: 0.75rem;
+}
+.campus-nav a {
+	padding: 0.35rem 0.85rem;
+	border-radius: 999px;
+	font-size: 0.9rem;
+	color: var(--text-color);
+	text-decoration: none;
+}
+.campus-nav a:hover { background: #eef2ff; }
+.campus-nav a.active { background: #1e3a8a; color: #fff; }
+
+.campus-card {
+	border: 1px solid var(--border-color);
+	border-radius: 0.6rem;
+	padding: 1rem 1.15rem;
+	margin-bottom: 1rem;
+	background: var(--card-bg, #fff);
+}
+.campus-card h4 { margin: 0 0 0.6rem; font-size: 1rem; color: #1e3a8a; }
+
+.campus-kpis { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+.campus-kpi {
+	flex: 1 1 10rem;
+	border: 1px solid var(--border-color);
+	border-radius: 0.6rem;
+	padding: 0.85rem 1rem;
+}
+.campus-kpi .value { font-size: 1.5rem; font-weight: 600; color: #1e3a8a; }
+.campus-kpi .label { font-size: 0.8rem; color: var(--text-muted); }
+.campus-kpi.warn .value { color: #b91c1c; }
+
+.campus-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.campus-table th, .campus-table td {
+	padding: 0.5rem 0.6rem;
+	border-bottom: 1px solid var(--border-color);
+	text-align: left;
+}
+.campus-table th { color: var(--text-muted); font-weight: 500; }
+.campus-table td.num, .campus-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.campus-pill { padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.75rem; }
+.campus-pill--ok { background: #dcfce7; color: #166534; }
+.campus-pill--due { background: #fee2e2; color: #991b1b; }
+.campus-pill--wait { background: #fef3c7; color: #92400e; }
+
+.campus-switcher { margin-bottom: 1rem; font-size: 0.9rem; }
+.campus-empty { color: var(--text-muted); padding: 1.5rem 0; text-align: center; }

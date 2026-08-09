@@ -1,0 +1,54 @@
+/* Desk tweaks for Sanvidhi Education */
+
+:root {
+	--se-navy: #1e3a8a;
+	--se-amber: #f5a623;
+	--se-ice: #eef2ff;
+}
+
+/* Attainment levels read better as a coloured pill than a bare number. */
+.se-attainment {
+	display: inline-block;
+	min-width: 2.4rem;
+	padding: 0.1rem 0.45rem;
+	border-radius: 0.5rem;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+.se-attainment--met { background: var(--green-100); color: var(--green-700); }
+.se-attainment--gap { background: var(--red-100); color: var(--red-700); }
+
+/* Timetable grid rendered by the Timetable Plan form. */
+.se-timetable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--text-sm);
+}
+.se-timetable th,
+.se-timetable td {
+	border: 1px solid var(--border-color);
+	padding: 0.4rem 0.5rem;
+	vertical-align: top;
+}
+.se-timetable th {
+	background: var(--se-ice);
+	color: var(--se-navy);
+	font-weight: 600;
+	text-align: left;
+}
+.se-timetable td.se-clash {
+	background: var(--red-100);
+}
+.se-timetable .se-course { font-weight: 600; }
+.se-timetable .se-meta { color: var(--text-muted); font-size: var(--text-xs); }
+
+/* Seating plan preview. */
+.se-seatgrid { display: grid; gap: 0.3rem; }
+.se-seat {
+	border: 1px solid var(--border-color);
+	border-radius: 0.3rem;
+	padding: 0.25rem;
+	font-size: var(--text-xs);
+	text-align: center;
+}
+.se-seat--empty { background: var(--gray-100); color: var(--text-light); }

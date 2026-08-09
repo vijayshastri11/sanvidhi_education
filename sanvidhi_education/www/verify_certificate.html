@@ -1,0 +1,67 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="campus-shell" style="max-width:36rem">
+	<h2>Certificate verification</h2>
+	<p class="text-muted">
+		Enter the verification code printed on the certificate, or scan its QR code.
+	</p>
+
+	<div class="campus-card">
+		<input id="se-code" class="form-control" placeholder="Verification code"
+		       value="{{ code or '' }}">
+		<button class="btn btn-primary btn-sm" style="margin-top:0.6rem" id="se-verify">
+			Verify
+		</button>
+	</div>
+
+	{% if checked %}
+		{% set state = result.result %}
+		<div class="campus-card">
+			<h4>
+				{% if state == "Valid" %}
+					<span class="campus-pill campus-pill--ok">Valid certificate</span>
+				{% elif state == "Expired" %}
+					<span class="campus-pill campus-pill--wait">Expired</span>
+				{% elif state == "Revoked" %}
+					<span class="campus-pill campus-pill--due">Revoked</span>
+				{% else %}
+					<span class="campus-pill campus-pill--due">Not found</span>
+				{% endif %}
+			</h4>
+
+			{% if state != "Not Found" %}
+			<table class="campus-table">
+				<tr><th>Certificate number</th><td>{{ result.certificate_number }}</td></tr>
+				<tr><th>Type</th><td>{{ result.certificate_type }}</td></tr>
+				<tr><th>Issued to</th><td>{{ result.student_name }}</td></tr>
+				<tr><th>Programme</th><td>{{ result.program or "—" }}</td></tr>
+				<tr><th>Issued on</th><td>{{ result.issue_date }}</td></tr>
+				{% if result.valid_till %}
+				<tr><th>Valid till</th><td>{{ result.valid_till }}</td></tr>
+				{% endif %}
+			</table>
+			{% else %}
+			<p class="campus-empty">
+				No certificate matches that code. Check the code and try again.
+			</p>
+			{% endif %}
+		</div>
+	{% endif %}
+</div>
+
+<script>
+frappe.ready(function () {
+	function go() {
+		const code = document.getElementById("se-code").value.trim();
+		if (code) window.location.href = "/verify-certificate?code=" + encodeURIComponent(code);
+	}
+	document.getElementById("se-verify").addEventListener("click", go);
+	document.getElementById("se-code").addEventListener("keydown", function (e) {
+		if (e.key === "Enter") go();
+	});
+});
+</script>
+{% endblock %}

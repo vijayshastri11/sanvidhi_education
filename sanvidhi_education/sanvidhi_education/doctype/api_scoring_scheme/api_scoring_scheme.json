@@ -1,0 +1,200 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:scheme_name",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "scheme_name",
+  "regulation",
+  "effective_from",
+  "cb_226",
+  "company",
+  "max_total_score",
+  "is_default",
+  "is_active",
+  "sb_227",
+  "categories",
+  "total_max_score",
+  "sb_228",
+  "outstanding_threshold",
+  "very_good_threshold",
+  "cb_229",
+  "good_threshold",
+  "satisfactory_threshold"
+ ],
+ "fields": [
+  {
+   "fieldname": "scheme_name",
+   "fieldtype": "Data",
+   "label": "Scheme Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "regulation",
+   "fieldtype": "Select",
+   "label": "Regulation",
+   "options": "UGC CAS 2018\nUGC CAS 2010\nAICTE\nInstitute Specific",
+   "reqd": 1,
+   "default": "UGC CAS 2018"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From"
+  },
+  {
+   "fieldname": "cb_226",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Institute",
+   "options": "Company"
+  },
+  {
+   "fieldname": "max_total_score",
+   "fieldtype": "Float",
+   "label": "Maximum Total Score",
+   "default": "100"
+  },
+  {
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "label": "Default Scheme"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_227",
+   "fieldtype": "Section Break",
+   "label": "Categories"
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Table",
+   "label": "Categories",
+   "options": "API Scoring Category"
+  },
+  {
+   "fieldname": "total_max_score",
+   "fieldtype": "Float",
+   "label": "Sum of Category Maximums",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_228",
+   "fieldtype": "Section Break",
+   "label": "Grading Bands"
+  },
+  {
+   "fieldname": "outstanding_threshold",
+   "fieldtype": "Float",
+   "label": "Outstanding (>=)",
+   "default": "85"
+  },
+  {
+   "fieldname": "very_good_threshold",
+   "fieldtype": "Float",
+   "label": "Very Good (>=)",
+   "default": "70"
+  },
+  {
+   "fieldname": "cb_229",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "good_threshold",
+   "fieldtype": "Float",
+   "label": "Good (>=)",
+   "default": "55"
+  },
+  {
+   "fieldname": "satisfactory_threshold",
+   "fieldtype": "Float",
+   "label": "Satisfactory (>=)",
+   "default": "40"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "API Scoring Scheme",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Principal",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "scheme_name"
+}

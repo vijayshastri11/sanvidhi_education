@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "day",
+  "time_slot",
+  "from_time",
+  "to_time",
+  "course",
+  "session_type",
+  "instructor",
+  "room",
+  "laboratory",
+  "batch_label",
+  "weightage"
+ ],
+ "fields": [
+  {
+   "fieldname": "day",
+   "fieldtype": "Select",
+   "label": "Day",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "default": "Monday"
+  },
+  {
+   "fieldname": "time_slot",
+   "fieldtype": "Link",
+   "label": "Slot",
+   "options": "Academic Time Slot",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "from_time",
+   "fieldtype": "Time",
+   "label": "From",
+   "fetch_from": "time_slot.from_time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "to_time",
+   "fieldtype": "Time",
+   "label": "To",
+   "fetch_from": "time_slot.to_time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "label": "Course",
+   "options": "Course",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "session_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Lecture\nTutorial\nPractical\nMentoring\nLibrary\nFree",
+   "in_list_view": 1,
+   "columns": 1,
+   "default": "Lecture"
+  },
+  {
+   "fieldname": "instructor",
+   "fieldtype": "Link",
+   "label": "Instructor",
+   "options": "Instructor",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "room",
+   "fieldtype": "Link",
+   "label": "Room",
+   "options": "Room",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "laboratory",
+   "fieldtype": "Link",
+   "label": "Laboratory",
+   "options": "Laboratory",
+   "depends_on": "eval:doc.session_type=='Practical'"
+  },
+  {
+   "fieldname": "batch_label",
+   "fieldtype": "Data",
+   "label": "Batch",
+   "description": "Practical batch, e.g. B1 / B2 / B3"
+  },
+  {
+   "fieldname": "weightage",
+   "fieldtype": "Float",
+   "label": "Workload Weightage",
+   "default": "1"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Timetable Slot",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

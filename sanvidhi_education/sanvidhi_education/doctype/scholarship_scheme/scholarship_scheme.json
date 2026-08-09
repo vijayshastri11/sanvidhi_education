@@ -1,0 +1,236 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:scheme_name",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "scheme_name",
+  "funding_body",
+  "scheme_code",
+  "cb_160",
+  "amount_per_student",
+  "disbursement_mode",
+  "academic_year",
+  "is_active",
+  "sb_161",
+  "eligibility_criteria",
+  "max_family_income",
+  "cb_162",
+  "application_last_date",
+  "required_documents",
+  "sb_163",
+  "receivable_account",
+  "income_account",
+  "cb_164",
+  "cost_center",
+  "supplier",
+  "sb_165",
+  "budget_amount",
+  "portal",
+  "cb_166",
+  "estimated_beneficiaries"
+ ],
+ "fields": [
+  {
+   "fieldname": "scheme_name",
+   "fieldtype": "Data",
+   "label": "Scheme Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "funding_body",
+   "fieldtype": "Select",
+   "label": "Funding Body",
+   "options": "National Scholarship Portal\nState Government\nUGC / AICTE\nCorporate CSR\nTrust / NGO\nInstitute",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "default": "National Scholarship Portal"
+  },
+  {
+   "fieldname": "scheme_code",
+   "fieldtype": "Data",
+   "label": "Scheme Code"
+  },
+  {
+   "fieldname": "cb_160",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amount_per_student",
+   "fieldtype": "Currency",
+   "label": "Amount per Student"
+  },
+  {
+   "fieldname": "disbursement_mode",
+   "fieldtype": "Select",
+   "label": "Disbursement Mode",
+   "options": "Direct to Student (DBT)\nTo Institute Account\nFee Adjustment",
+   "reqd": 1,
+   "default": "Direct to Student (DBT)"
+  },
+  {
+   "fieldname": "academic_year",
+   "fieldtype": "Data",
+   "label": "Applicable Year"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_161",
+   "fieldtype": "Section Break",
+   "label": "Eligibility"
+  },
+  {
+   "fieldname": "eligibility_criteria",
+   "fieldtype": "Text",
+   "label": "Eligibility Criteria"
+  },
+  {
+   "fieldname": "max_family_income",
+   "fieldtype": "Currency",
+   "label": "Maximum Family Income"
+  },
+  {
+   "fieldname": "cb_162",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "application_last_date",
+   "fieldtype": "Date",
+   "label": "Application Last Date"
+  },
+  {
+   "fieldname": "required_documents",
+   "fieldtype": "Small Text",
+   "label": "Required Documents"
+  },
+  {
+   "fieldname": "sb_163",
+   "fieldtype": "Section Break",
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "receivable_account",
+   "fieldtype": "Link",
+   "label": "Scholarship Receivable Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "income_account",
+   "fieldtype": "Link",
+   "label": "Scholarship Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cb_164",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Funding Body (Party)",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "sb_165",
+   "fieldtype": "Section Break",
+   "label": "Budget & Portal"
+  },
+  {
+   "fieldname": "budget_amount",
+   "fieldtype": "Currency",
+   "label": "Sanctioned Budget"
+  },
+  {
+   "fieldname": "portal",
+   "fieldtype": "Data",
+   "label": "Government Portal",
+   "description": "NSP, MahaDBT, state scholarship portal and so on"
+  },
+  {
+   "fieldname": "cb_166",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "estimated_beneficiaries",
+   "fieldtype": "Int",
+   "label": "Estimated Beneficiaries",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "Scholarship Scheme",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Fee Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "scheme_name"
+}

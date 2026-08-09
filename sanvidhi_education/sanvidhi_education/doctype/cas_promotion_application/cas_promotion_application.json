@@ -1,0 +1,343 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "instructor",
+  "instructor_name",
+  "employee",
+  "department",
+  "cb_248",
+  "application_date",
+  "present_designation",
+  "applied_designation",
+  "present_agp_level",
+  "applied_agp_level",
+  "sb_249",
+  "date_of_joining",
+  "date_of_last_promotion",
+  "years_in_present_grade",
+  "cb_250",
+  "required_years",
+  "phd_awarded",
+  "phd_award_date",
+  "eligible",
+  "sb_251",
+  "appraisals",
+  "average_api_score",
+  "cb_252",
+  "publications_count",
+  "fdp_days",
+  "sb_253",
+  "workflow_state",
+  "committee_date",
+  "cb_254",
+  "effective_date",
+  "approved_by",
+  "committee_note",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "FAC-CAS-.YYYY.-",
+   "default": "FAC-CAS-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "instructor",
+   "fieldtype": "Link",
+   "label": "Instructor",
+   "options": "Instructor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "instructor_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "fetch_from": "instructor.instructor_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "cb_248",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "application_date",
+   "fieldtype": "Date",
+   "label": "Application Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "present_designation",
+   "fieldtype": "Link",
+   "label": "Present Designation",
+   "options": "Designation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "applied_designation",
+   "fieldtype": "Link",
+   "label": "Applied Designation",
+   "options": "Designation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "present_agp_level",
+   "fieldtype": "Data",
+   "label": "Present AGP / Level"
+  },
+  {
+   "fieldname": "applied_agp_level",
+   "fieldtype": "Data",
+   "label": "Applied AGP / Level"
+  },
+  {
+   "fieldname": "sb_249",
+   "fieldtype": "Section Break",
+   "label": "Eligibility"
+  },
+  {
+   "fieldname": "date_of_joining",
+   "fieldtype": "Date",
+   "label": "Date of Joining",
+   "read_only": 1,
+   "fetch_from": "employee.date_of_joining"
+  },
+  {
+   "fieldname": "date_of_last_promotion",
+   "fieldtype": "Date",
+   "label": "Date of Last Promotion"
+  },
+  {
+   "fieldname": "years_in_present_grade",
+   "fieldtype": "Float",
+   "label": "Years in Present Grade",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_250",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "required_years",
+   "fieldtype": "Float",
+   "label": "Required Years",
+   "default": "4"
+  },
+  {
+   "fieldname": "phd_awarded",
+   "fieldtype": "Check",
+   "label": "Ph.D. Awarded"
+  },
+  {
+   "fieldname": "phd_award_date",
+   "fieldtype": "Date",
+   "label": "Ph.D. Award Date",
+   "depends_on": "phd_awarded"
+  },
+  {
+   "fieldname": "eligible",
+   "fieldtype": "Check",
+   "label": "Eligible",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_251",
+   "fieldtype": "Section Break",
+   "label": "Appraisal Record"
+  },
+  {
+   "fieldname": "appraisals",
+   "fieldtype": "Table",
+   "label": "Annual Appraisals Considered",
+   "options": "CAS Appraisal Reference"
+  },
+  {
+   "fieldname": "average_api_score",
+   "fieldtype": "Float",
+   "label": "Average API Score",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_252",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "publications_count",
+   "fieldtype": "Int",
+   "label": "Publications",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fdp_days",
+   "fieldtype": "Int",
+   "label": "FDP Days",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_253",
+   "fieldtype": "Section Break",
+   "label": "Screening / Selection Committee"
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSubmitted\nHOD Recommended\nScreening Committee\nSelection Committee\nApproved\nRejected\nDeferred",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Draft"
+  },
+  {
+   "fieldname": "committee_date",
+   "fieldtype": "Date",
+   "label": "Committee Date",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "cb_254",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "Promotion Effective Date",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "committee_note",
+   "fieldtype": "Text",
+   "label": "Committee Note",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "CAS Promotion Application",
+   "read_only": 1,
+   "print_hide": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sanvidhi Education",
+ "name": "CAS Promotion Application",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sanvidhi Education Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Instructor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1
+  },
+  {
+   "role": "Principal",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "submit": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "instructor_name",
+ "is_submittable": 1,
+ "track_changes": 1
+}
