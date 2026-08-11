@@ -8,63 +8,41 @@ app_description = (
 	"parent-student portal."
 )
 app_email = "support@sanvidhitech.com"
-app_license = "GNU General Public License v3"
-app_logo_url = "/assets/sanvidhi_education/images/sanvidhi-education-logo.svg"
+app_license = "gpl-3.0"
+app_logo_url = "/assets/sanvidhi_education/images/logo.svg"
 
-# The app extends rather than replaces the upstream products, so it refuses to
-# install without them.
-required_apps = ["frappe/erpnext"]
+# Where the workspace lives. Frappe uses this for the brand link and for the desk
+# landing route, so it must match the add_to_apps_screen route below exactly.
+app_home = "/desk/sanvidhi-education"
+
+required_apps = ["erpnext"]
 
 # ----------------------------------------------------------------- apps screen
+# frappe/apps.py::get_apps() skips any installed app that does not declare this
+# hook. Without it there is no tile on /apps and no icon on the desk.
 add_to_apps_screen = [
 	{
 		"name": "sanvidhi_education",
-		"logo": "/assets/sanvidhi_education/images/sanvidhi-education-logo.svg",
+		"logo": "/assets/sanvidhi_education/images/logo.svg",
 		"title": "Sanvidhi Education",
-		"route": "/app/sanvidhi-education",
+		"route": "/desk/sanvidhi-education",
 		"has_permission": "sanvidhi_education.utils.permissions.has_app_permission",
 	}
 ]
 
-# ------------------------------------------------------------------- includes
+# -------------------------------------------------------------------- assets
 app_include_css = "/assets/sanvidhi_education/css/sanvidhi_education.css"
 app_include_js = "/assets/sanvidhi_education/js/sanvidhi_education.js"
-web_include_css = "/assets/sanvidhi_education/css/portal.css"
+
+# The portal stylesheet is pulled in by the portal templates themselves rather
+# than through web_include_css, so it never loads on the login page, the website
+# home page or any other app's portal.
 
 # --------------------------------------------------------------------- portal
+# The wildcard is deliberately NOT named app_path — that name is reserved by
+# Frappe's desk router and shadowing it breaks routing at the site root.
 website_route_rules = [
-	{"from_route": "/campus/<path:app_path>", "to_route": "campus"},
-]
-
-website_context = {
-	"favicon": "/assets/sanvidhi_education/images/favicon.svg",
-}
-
-portal_menu_items = [
-	{
-		"title": "My Fees",
-		"route": "/campus/fees",
-		"reference_doctype": "Fee Assignment",
-		"role": "Student",
-	},
-	{
-		"title": "My Results",
-		"route": "/campus/results",
-		"reference_doctype": "Student Result",
-		"role": "Student",
-	},
-	{
-		"title": "Certificate Requests",
-		"route": "/campus/certificates",
-		"reference_doctype": "Certificate Request",
-		"role": "Student",
-	},
-	{
-		"title": "Campus Notices",
-		"route": "/campus/notices",
-		"reference_doctype": "Campus Notice",
-		"role": "Student",
-	},
+	{"from_route": "/campus/<path:campus_page>", "to_route": "campus"},
 ]
 
 # --------------------------------------------------------------- installation
@@ -95,8 +73,6 @@ fixtures = [
 			]
 		],
 	},
-	{"dt": "Workflow State", "filters": [["name", "like", "%"]]},
-	{"dt": "Workflow Action Master", "filters": [["name", "like", "%"]]},
 	{
 		"dt": "Workflow",
 		"filters": [
@@ -115,17 +91,11 @@ fixtures = [
 			]
 		],
 	},
-	{
-		"dt": "Custom Field",
-		"filters": [["module", "=", "Sanvidhi Education"]],
-	},
-	{
-		"dt": "Property Setter",
-		"filters": [["module", "=", "Sanvidhi Education"]],
-	},
+	{"dt": "Custom Field", "filters": [["module", "=", "Sanvidhi Education"]]},
+	{"dt": "Property Setter", "filters": [["module", "=", "Sanvidhi Education"]]},
 ]
 
-# ---------------------------------------------------------------- doc events
+# ----------------------------------------------------------------- doc events
 doc_events = {
 	"Student": {
 		"after_insert": "sanvidhi_education.events.student.after_insert",
@@ -149,7 +119,7 @@ doc_events = {
 	},
 }
 
-# ---------------------------------------------------------------- scheduler
+# ------------------------------------------------------------------ scheduler
 scheduler_events = {
 	"daily_long": [
 		"sanvidhi_education.tasks.apply_late_fees",
@@ -172,7 +142,7 @@ override_doctype_dashboards = {
 	"Course": "sanvidhi_education.overrides.dashboards.course_dashboard",
 }
 
-# --------------------------------------------------------------- permissions
+# ---------------------------------------------------------------- permissions
 permission_query_conditions = {
 	"Fee Assignment": "sanvidhi_education.utils.permissions.student_query_condition",
 	"Student Result": "sanvidhi_education.utils.permissions.student_query_condition",
@@ -187,7 +157,7 @@ has_permission = {
 	"Hall Ticket": "sanvidhi_education.utils.permissions.student_has_permission",
 }
 
-# ------------------------------------------------------------------- jinja
+# ---------------------------------------------------------------------- jinja
 jinja = {
 	"methods": [
 		"sanvidhi_education.utils.academics.get_attendance_percentage",

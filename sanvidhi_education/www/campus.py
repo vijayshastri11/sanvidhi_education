@@ -38,7 +38,7 @@ def get_context(context):
 			frappe.PermissionError,
 		)
 
-	page = (frappe.form_dict.get("app_path") or "overview").strip("/").split("/")[0]
+	page = (frappe.form_dict.get("campus_page") or "overview").strip("/").split("/")[0]
 	if page not in dict(PAGES):
 		page = "overview"
 
