@@ -1,0 +1,17 @@
+{
+ "app": "sanvidhi_education",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon_type": "App",
+ "idx": 40,
+ "label": "Sanvidhi Education",
+ "link": "/desk/sanvidhi-education",
+ "link_type": "External",
+ "logo_url": "/assets/sanvidhi_education/images/logo.svg",
+ "modified": "2026-08-09 10:00:00.000000",
+ "name": "Sanvidhi Education",
+ "owner": "Administrator",
+ "roles": [],
+ "standard": 1
+}

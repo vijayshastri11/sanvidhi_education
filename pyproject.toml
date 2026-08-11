@@ -3,7 +3,7 @@ name = "sanvidhi_education"
 authors = [
     { name = "Sanvidhi Tech Pvt. Ltd.", email = "support@sanvidhitech.com" }
 ]
-description = "Campus operations for engineering institutes on ERPNext — admissions, timetable, examinations, accreditation, fees, laboratories, faculty appraisal, certificates and portals."
+description = "Campus operations for engineering institutes on ERPNext"
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
